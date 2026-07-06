@@ -12,6 +12,9 @@ const videoSticky = document.querySelector(".video-section__sticky");
 const videoMedia = document.querySelector(".video-section__media");
 const videoHeading = document.querySelector(".video-section__heading");
 const videoCards = document.querySelectorAll(".video-card");
+const revealHeadings = document.querySelectorAll(".reveal-heading");
+const revealCards = document.querySelectorAll(".reveal-card");
+const heroVideos = document.querySelectorAll(".hero video[data-mobile-src]");
 const finePointer = window.matchMedia("(pointer: fine)");
 const desktopLayout = window.matchMedia("(min-width: 901px)");
 
@@ -19,6 +22,31 @@ let rawMouse = { x: 0, y: 0 };
 let smoothMouse = { x: 0, y: 0 };
 let isHovering = false;
 let frameId = 0;
+
+function applyMobileHeroVideo() {
+  if (!heroVideos.length) return;
+
+  const useMobileVideo = window.innerWidth <= 900;
+
+  heroVideos.forEach((video) => {
+    const source = video.querySelector("source");
+    const defaultSrc = source?.dataset.defaultSrc || source?.getAttribute("src");
+    const mobileSrc = video.dataset.mobileSrc;
+
+    if (!source || !defaultSrc || !mobileSrc) return;
+
+    if (!source.dataset.defaultSrc) {
+      source.dataset.defaultSrc = defaultSrc;
+    }
+
+    const targetSrc = useMobileVideo ? mobileSrc : source.dataset.defaultSrc;
+
+    if (source.getAttribute("src") !== targetSrc) {
+      source.setAttribute("src", targetSrc);
+      video.load();
+    }
+  });
+}
 
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
@@ -101,6 +129,7 @@ function animateReveal() {
 }
 
 if (hero && revealLayer && maskCanvas && maskContext) {
+  applyMobileHeroVideo();
   resizeCanvas();
   setHeroCenter();
   clearReveal();
@@ -123,6 +152,7 @@ if (hero && revealLayer && maskCanvas && maskContext) {
   });
 
   window.addEventListener("resize", () => {
+    applyMobileHeroVideo();
     resizeCanvas();
 
     if (!isHovering) {
@@ -134,6 +164,8 @@ if (hero && revealLayer && maskCanvas && maskContext) {
   window.addEventListener("beforeunload", () => {
     cancelAnimationFrame(frameId);
   });
+} else {
+  applyMobileHeroVideo();
 }
 
 function initScrollScene() {
@@ -482,6 +514,67 @@ function initVideoSection() {
 }
 
 initVideoSection();
+
+function initSectionReveals() {
+  if ((!revealHeadings.length && !revealCards.length) || !window.gsap || !window.ScrollTrigger) {
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  const isDesktop = desktopLayout.matches;
+
+  if (revealHeadings.length) {
+    gsap.set(revealHeadings, {
+      y: 26,
+      opacity: 0,
+      filter: "blur(14px)",
+      force3D: true,
+    });
+
+    revealHeadings.forEach((heading) => {
+      gsap.to(heading, {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: heading,
+          start: isDesktop ? "top 84%" : "top 88%",
+          end: isDesktop ? "top 48%" : "top 62%",
+          scrub: 0.3,
+        },
+      });
+    });
+  }
+
+  if (revealCards.length) {
+    gsap.set(revealCards, {
+      y: 42,
+      opacity: 0,
+      filter: "blur(14px)",
+      scale: 0.97,
+      force3D: true,
+    });
+
+    revealCards.forEach((card) => {
+      gsap.to(card, {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: card,
+          start: isDesktop ? "top 88%" : "top 90%",
+          end: isDesktop ? "top 58%" : "top 68%",
+          scrub: 0.28,
+        },
+      });
+    });
+  }
+}
+
+initSectionReveals();
 
 if (videoMedia && window.ScrollTrigger) {
   videoMedia.addEventListener("loadedmetadata", () => {
