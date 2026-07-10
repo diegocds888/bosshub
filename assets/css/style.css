@@ -2151,6 +2151,30 @@ h1 span {
 }
 
 @media (max-width: 900px) {
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-behavior: auto;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  .page-shell,
+  main,
+  section {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   .hero {
     height: auto;
     min-height: max(100svh, 740px);
@@ -2303,6 +2327,11 @@ h1 span {
     transition:
       opacity 180ms ease,
       transform 180ms ease;
+  }
+
+  .tools-marquee {
+    width: 100%;
+    max-width: 100%;
   }
 
   body.mobile-menu-open {

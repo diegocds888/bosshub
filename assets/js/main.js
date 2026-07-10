@@ -467,12 +467,12 @@ function initMobileImpactSection() {
         opacity: 1,
         y: 0,
         filter: "blur(0px)",
-        ease: "none",
+        duration: 0.7,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: impactTitle,
           start: "top 88%",
-          end: "top 58%",
-          scrub: 0.3,
+          toggleActions: "play none none reverse",
         },
       }
     );
@@ -494,12 +494,12 @@ function initMobileImpactSection() {
         filter: "blur(0px)",
         scale: 1,
         rotate: 0,
-        ease: "none",
+        duration: 0.72,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: card,
           start: "top 90%",
-          end: "top 62%",
-          scrub: 0.32,
+          toggleActions: "play none none reverse",
         },
       }
     );
@@ -513,12 +513,12 @@ function initMobileImpactSection() {
         opacity: 1,
         y: 0,
         filter: "blur(0px)",
-        ease: "none",
+        duration: 0.65,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: impactCta,
           start: "top 92%",
-          end: "top 72%",
-          scrub: 0.25,
+          toggleActions: "play none none reverse",
         },
       }
     );
@@ -531,6 +531,7 @@ function initStorySections() {
   if (!storySections.length || !window.gsap || !window.ScrollTrigger) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  const isDesktop = desktopLayout.matches;
 
   storySections.forEach((section) => {
     const target = section.querySelector("[data-split='words']");
@@ -544,17 +545,39 @@ function initStorySections() {
     target.dataset.splitReady = "true";
 
     const wordEls = target.querySelectorAll(".word");
-    gsap.to(wordEls, {
-      opacity: 1,
-      ease: "none",
-      stagger: 0.5,
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-      },
-    });
+
+    if (isDesktop) {
+      gsap.to(wordEls, {
+        opacity: 1,
+        ease: "none",
+        stagger: 0.5,
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+        },
+      });
+      return;
+    }
+
+    gsap.fromTo(
+      wordEls,
+      { opacity: 0.14, y: 10, filter: "blur(6px)" },
+      {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.6,
+        ease: "power2.out",
+        stagger: 0.045,
+        scrollTrigger: {
+          trigger: section,
+          start: "top 84%",
+          toggleActions: "play none none reverse",
+        },
+      }
+    );
   });
 }
 
@@ -574,18 +597,33 @@ function initPrinciplesSection() {
       force3D: true,
     });
 
-    gsap.to(principlesHeading, {
-      y: 0,
-      opacity: 1,
-      filter: "blur(0px)",
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".principles-section",
-        start: isDesktop ? "top 82%" : "top 86%",
-        end: isDesktop ? "top 46%" : "top 58%",
-        scrub: 0.32,
-      },
-    });
+    if (isDesktop) {
+      gsap.to(principlesHeading, {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".principles-section",
+          start: "top 82%",
+          end: "top 46%",
+          scrub: 0.32,
+        },
+      });
+    } else {
+      gsap.to(principlesHeading, {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        duration: 0.72,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".principles-section",
+          start: "top 86%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    }
   }
 
   gsap.set(principleItems, {
@@ -597,20 +635,35 @@ function initPrinciplesSection() {
     force3D: true,
   });
 
-  gsap.to(principleItems, {
-    y: 0,
-    opacity: 1,
-    filter: "blur(0px)",
-    scale: 1,
-    ease: "none",
-    stagger: 0.12,
-    scrollTrigger: {
-      trigger: ".principles-section",
-      start: isDesktop ? "top 72%" : "top 78%",
-      end: isDesktop ? "top 28%" : "bottom 58%",
-      scrub: 0.35,
-    },
-  });
+  gsap.to(principleItems, isDesktop
+    ? {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        scale: 1,
+        ease: "none",
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: ".principles-section",
+          start: "top 72%",
+          end: "top 28%",
+          scrub: 0.35,
+        },
+      }
+    : {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        scale: 1,
+        duration: 0.72,
+        ease: "power2.out",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: ".principles-section",
+          start: "top 78%",
+          toggleActions: "play none none reverse",
+        },
+      });
 }
 
 initPrinciplesSection();
@@ -642,22 +695,22 @@ function initVideoSection() {
 
   if (!isDesktop) {
     if (videoMedia) {
-      gsap.set(videoMedia, {
+      gsap.fromTo(videoMedia, {
+        y: 26,
+        scale: 0.98,
+        opacity: 0.72,
+        filter: "blur(8px)",
+      }, {
         y: 0,
         scale: 1,
-        opacity: 0.72,
-      });
-
-      gsap.to(videoMedia, {
-        yPercent: 8,
-        scale: 1.08,
-        opacity: 0.94,
-        ease: "none",
+        opacity: 1,
+        filter: "blur(0px)",
+        duration: 0.8,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: videoSection,
           start: "top 88%",
-          end: "bottom top",
-          scrub: 0.35,
+          toggleActions: "play none none reverse",
         },
       });
     }
@@ -691,55 +744,51 @@ function initVideoSection() {
       });
     });
 
-    const mobileVideoTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: videoSection,
-        start: "top 86%",
-        end: "bottom 46%",
-        scrub: 0.24,
-        invalidateOnRefresh: true,
-      },
-    });
-
     if (videoHeading) {
-      mobileVideoTimeline.to(
-        videoHeading,
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          ease: "none",
-          duration: 0.12,
-        }
-      , 0.02);
+      gsap.to(videoHeading, {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.62,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: videoSection,
+          start: "top 84%",
+          toggleActions: "play none none reverse",
+        },
+      });
     }
 
     if (videoMarquee) {
-      mobileVideoTimeline.to(
-        videoMarquee,
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          ease: "none",
-          duration: 0.12,
+      gsap.to(videoMarquee, {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.62,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: videoSection,
+          start: "top 82%",
+          toggleActions: "play none none reverse",
         },
-        0.08
-      );
+      });
     }
 
     videoCards.forEach((card, index) => {
-      mobileVideoTimeline.to(
-        card,
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          scale: 1,
-          ease: "none",
-          duration: 0.14,
-        }
-      , 0.14 + index * 0.1);
+      gsap.to(card, {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        scale: 1,
+        duration: 0.66,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 92%",
+          toggleActions: "play none none reverse",
+        },
+        delay: index * 0.04,
+      });
     });
 
     return;
