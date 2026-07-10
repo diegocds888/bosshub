@@ -47,16 +47,16 @@
 
     <main class="page-shell">
       <section class="hero" id="inicio" aria-label="Hero da landing page">
-        <video class="hero-video" autoplay loop muted playsinline aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
+        <video class="hero-video" autoplay loop muted playsinline preload="auto" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
           <source src="assets/videos/pagina2.mp4" type="video/mp4" />
         </video>
         <div class="hero-scroll-blur" aria-hidden="true">
-          <video class="hero-video hero-video--blur" autoplay loop muted playsinline aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
+          <video class="hero-video hero-video--blur" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
             <source src="assets/videos/pagina2.mp4" type="video/mp4" />
           </video>
         </div>
         <div class="hero-reveal" aria-hidden="true">
-          <video class="hero-video hero-video--reveal" autoplay loop muted playsinline aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
+          <video class="hero-video hero-video--reveal" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
             <source src="assets/videos/pagina2.mp4" type="video/mp4" />
           </video>
         </div>
@@ -64,6 +64,18 @@
 
         <header class="site-topbar">
           <a class="site-brand" href="#inicio">Ferramentas Boss</a>
+
+          <button
+            class="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu-panel"
+            aria-label="Abrir menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
 
           <nav class="main-nav" aria-label="Navega&ccedil;&atilde;o principal">
             <a class="is-current" href="#inicio">In&iacute;cio</a>
@@ -75,6 +87,17 @@
           <a class="topbar-cta" href="#oferta">Come&ccedil;ar agora</a>
         </header>
 
+        <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
+          <nav class="mobile-menu-nav" aria-label="Menu mobile">
+            <a href="#inicio">In&iacute;cio</a>
+            <a href="#ferramentas">Ferramentas</a>
+            <a href="#oferta">Pre&ccedil;os</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+
+          <a class="mobile-menu-cta" href="#oferta">Come&ccedil;ar agora</a>
+        </div>
+
         <div class="hero-content">
           <div class="hero-copy">
             <p class="section-chip">
@@ -83,15 +106,14 @@
             </p>
 
             <h1>
-              Pare de pagar caro por cada ferramenta.
-              <span>Tenha acesso ilimitado</span> &agrave;s melhores ferramentas de IA,
-              cria&ccedil;&atilde;o e espionagem em um s&oacute; lugar.
+              Pare de pagar caro por ferramenta.
+              <span>Tenha acesso ilimitado</span> &agrave;s melhores IAs
+              em um s&oacute; lugar.
             </h1>
 
             <p class="hero-subtitle">
-              ChatGPT, Midjourney, Motion Control, Veo 3, Kling, Suno, Canva Pro,
-              CapCut Pro, Kalodata, Nano Banana, Envato e muito mais. Tudo em um
-              &uacute;nico painel, com login pr&oacute;prio, estabilidade real e suporte humano quase 24h.
+              ChatGPT, Veo 3, Kling, Midjourney, Suno, Canva Pro, CapCut Pro,
+              Kalodata, Envato e muito mais com login pr&oacute;prio, estabilidade real e suporte humano.
             </p>
 
             <a class="hero-cta" href="#oferta">Quero acessar agora</a>
@@ -111,7 +133,7 @@
 
       <section class="main-vsl-section" id="vsl" aria-label="Video principal de vendas">
         <div class="main-vsl-shell">
-          <div class="main-vsl-copy">
+          <div class="main-vsl-copy reveal-heading">
             <p class="main-vsl-eyebrow">VSL principal</p>
             <h2>Entenda como a Boss pode substituir dezenas de assinaturas em um s&oacute; acesso</h2>
             <p>
@@ -120,7 +142,7 @@
             </p>
           </div>
 
-          <div class="main-vsl-frame">
+          <div class="main-vsl-frame reveal-card">
             <video class="main-vsl-video" controls playsinline preload="none"></video>
             <div class="main-vsl-placeholder">
               <strong>Espa&ccedil;o para v&iacute;deo</strong>
@@ -167,12 +189,12 @@
             </article>
           </div>
 
-          <p class="impact-turn">
+          <p class="impact-turn reveal-heading">
             Se voc&ecirc; est&aacute; cansado disso, presta aten&ccedil;&atilde;o nos pr&oacute;ximos segundos.
             O que vem agora foi feito exatamente para resolver esse problema.
           </p>
 
-          <a class="impact-cta" href="#oferta">Quero acesso agora</a>
+          <a class="impact-cta reveal-card" href="#oferta">Quero acesso agora</a>
         </div>
       </section>
 
@@ -182,7 +204,7 @@
             <p class="story-eyebrow">Ecossistema Boss</p>
 
             <div class="story-tour-block">
-              <div class="story-tour-copy">
+              <div class="story-tour-copy reveal-heading">
                 <p class="story-tour-eyebrow">Tour do painel</p>
                 <h2>Veja por dentro a experi&ecirc;ncia de uso da plataforma</h2>
                 <p>
@@ -191,7 +213,7 @@
                 </p>
               </div>
 
-              <div class="story-tour-frame">
+              <div class="story-tour-frame reveal-card">
                 <video class="story-tour-video" controls playsinline preload="none"></video>
                 <div class="story-tour-placeholder">
                   <strong>Espa&ccedil;o para v&iacute;deo</strong>
@@ -200,7 +222,7 @@
               </div>
             </div>
 
-            <figure class="story-hero-visual">
+            <figure class="story-hero-visual reveal-card">
               <img
                 src="assets/img/mascot-command-center.jpeg"
                 alt="Mascote da Boss no centro de um ecossistema de ferramentas de IA"
@@ -210,8 +232,15 @@
             <div class="story-showcase" aria-label="Espa&ccedil;os para videos das ferramentas">
               <article class="story-media-card story-media-card--small">
                 <div class="story-media-card__frame">
-                  <video class="story-media-card__video" muted loop playsinline preload="none"></video>
-                  <span class="story-media-card__empty">Espa&ccedil;o para v&iacute;deo</span>
+                  <video
+                    class="story-media-card__video"
+                    src="assets/videos/hailuo-ilimitado.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                  ></video>
                 </div>
                 <div class="story-media-card__label">
                   <strong>HAILUO</strong>
@@ -221,19 +250,33 @@
 
               <article class="story-media-card story-media-card--medium">
                 <div class="story-media-card__frame">
-                  <video class="story-media-card__video" muted loop playsinline preload="none"></video>
-                  <span class="story-media-card__empty">Espa&ccedil;o para v&iacute;deo</span>
+                  <video
+                    class="story-media-card__video"
+                    src="assets/videos/kling-ilimitado.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                  ></video>
                 </div>
                 <div class="story-media-card__label">
-                  <strong>SORA</strong>
+                  <strong>KLING</strong>
                   <span>ilimitado</span>
                 </div>
               </article>
 
               <article class="story-media-card story-media-card--featured">
                 <div class="story-media-card__frame">
-                  <video class="story-media-card__video" muted loop playsinline preload="none" controls></video>
-                  <span class="story-media-card__empty">Espa&ccedil;o para v&iacute;deo</span>
+                  <video
+                    class="story-media-card__video"
+                    src="assets/videos/veo-destaque.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                  ></video>
                 </div>
                 <div class="story-media-card__label">
                   <strong>VEO</strong>
@@ -243,8 +286,15 @@
 
               <article class="story-media-card story-media-card--medium">
                 <div class="story-media-card__frame">
-                  <video class="story-media-card__video" muted loop playsinline preload="none"></video>
-                  <span class="story-media-card__empty">Espa&ccedil;o para v&iacute;deo</span>
+                  <video
+                    class="story-media-card__video"
+                    src="assets/videos/luma-ilimitado.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                  ></video>
                 </div>
                 <div class="story-media-card__label">
                   <strong>LUMA</strong>
@@ -254,8 +304,15 @@
 
               <article class="story-media-card story-media-card--small">
                 <div class="story-media-card__frame">
-                  <video class="story-media-card__video" muted loop playsinline preload="none"></video>
-                  <span class="story-media-card__empty">Espa&ccedil;o para v&iacute;deo</span>
+                  <video
+                    class="story-media-card__video"
+                    src="assets/videos/elevenlabs-ilimitado.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                  ></video>
                 </div>
                 <div class="story-media-card__label">
                   <strong>ELEVENLABS</strong>
@@ -495,7 +552,7 @@
             </article>
           </div>
 
-            <a class="tools-cta" href="#oferta">Quero acesso a todas as ferramentas</a>
+            <a class="tools-cta reveal-card" href="#oferta">Quero acesso a todas as ferramentas</a>
           </div>
         </section>
 
@@ -529,11 +586,11 @@
               <div><span>Outras ferramentas, cr&eacute;ditos e upgrades</span><strong>~R$7.500</strong></div>
               <div class="economy-total"><span>Total estimado</span><strong>+R$20.030/m&ecirc;s</strong></div>
             </div>
-            <p class="economy-note">
+            <p class="economy-note reveal-heading">
               Estimativa ilustrativa com base em planos pagos e uso profissional. Os valores podem variar por
               ferramenta, c&acirc;mbio, regi&atilde;o e volume de cr&eacute;ditos.
             </p>
-            <a class="section-jump-cta" href="#oferta">Ver planos e garantir acesso</a>
+            <a class="section-jump-cta reveal-card" href="#oferta">Ver planos e garantir acesso</a>
           </div>
         </section>
 
@@ -599,7 +656,7 @@
           </article>
         </div>
         <div class="section-cta-row">
-          <a class="section-jump-cta" href="#oferta">Quero ir para a compra</a>
+          <a class="section-jump-cta reveal-card" href="#oferta">Quero ir para a compra</a>
         </div>
       </section>
 
@@ -653,7 +710,7 @@
           </div>
 
           <div class="faq-list">
-            <details class="faq-item">
+            <details class="faq-item reveal-card">
               <summary>Como funciona o acesso &agrave;s ferramentas?</summary>
               <p>
                 Assim que seu pagamento &eacute; confirmado, o acesso &eacute; liberado de forma
@@ -662,7 +719,7 @@
               </p>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item reveal-card">
               <summary>Quais ferramentas est&atilde;o dispon&iacute;veis no painel?</summary>
               <p>
                 S&atilde;o mais de 50 ferramentas divididas em categorias como IA de texto,
@@ -671,7 +728,7 @@
               </p>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item reveal-card">
               <summary>Funciona no celular Android e iPhone?</summary>
               <p>
                 Funciona em qualquer dispositivo: computador, notebook, tablet,
@@ -679,7 +736,7 @@
               </p>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item reveal-card">
               <summary>Posso acessar as ferramentas em mais de um dispositivo?</summary>
               <p>
                 Pode sim, desde que n&atilde;o use dois dispositivos ao mesmo tempo.
@@ -687,7 +744,7 @@
               </p>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item reveal-card">
               <summary>As ferramentas costumam cair ou ter limite de uso?</summary>
               <p>
                 N&atilde;o. A Boss usa logins pr&oacute;prios em servidores autorizados e um sistema
@@ -695,7 +752,7 @@
               </p>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item reveal-card">
               <summary>Qual &eacute; o diferencial da Ferramentas Boss?</summary>
               <p>
                 Nosso diferencial est&aacute; em dois pilares: suporte humano quase 24h e
@@ -704,13 +761,13 @@
             </details>
           </div>
           <div class="section-cta-row">
-            <a class="section-jump-cta" href="#oferta">Escolher meu plano agora</a>
+            <a class="section-jump-cta reveal-card" href="#oferta">Escolher meu plano agora</a>
           </div>
         </div>
       </section>
 
       <section class="final-cta-section" aria-label="Chamada final">
-        <div class="final-cta-inner">
+        <div class="final-cta-inner reveal-card">
           <p class="tools-eyebrow">Chega de gastar por ferramenta</p>
           <h2>Entre pra Boss e tenha tudo em um painel s&oacute;, por uma fra&ccedil;&atilde;o do pre&ccedil;o.</h2>
           <p>
@@ -723,7 +780,7 @@
       </section>
 
       <footer class="site-footer" aria-label="Rodape da Ferramentas Boss">
-        <div class="site-footer__inner">
+        <div class="site-footer__inner reveal-card">
           <div class="site-footer__brand">
             <span class="site-footer__logo">FERRAMENTAS BOSS</span>
             <p>

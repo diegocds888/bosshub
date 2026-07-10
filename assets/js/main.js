@@ -1,4 +1,7 @@
 const navLinks = document.querySelectorAll(".main-nav a");
+const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
+const mobileMenuPanel = document.querySelector(".mobile-menu-panel");
+const mobileMenuLinks = document.querySelectorAll(".mobile-menu-nav a, .mobile-menu-cta");
 const hero = document.querySelector(".hero");
 const revealLayer = document.querySelector(".hero-reveal");
 const maskCanvas = document.querySelector(".hero-mask-canvas");
@@ -11,10 +14,12 @@ const videoSection = document.querySelector(".video-section");
 const videoSticky = document.querySelector(".video-section__sticky");
 const videoMedia = document.querySelector(".video-section__media");
 const videoHeading = document.querySelector(".video-section__heading");
+const videoMarquee = document.querySelector(".tools-marquee");
 const videoCards = document.querySelectorAll(".video-card");
 const revealHeadings = document.querySelectorAll(".reveal-heading");
 const revealCards = document.querySelectorAll(".reveal-card");
 const heroVideos = document.querySelectorAll(".hero video[data-mobile-src]");
+const heroPrimaryVideo = document.querySelector(".hero > .hero-video");
 const finePointer = window.matchMedia("(pointer: fine)");
 const desktopLayout = window.matchMedia("(min-width: 901px)");
 
@@ -22,6 +27,53 @@ let rawMouse = { x: 0, y: 0 };
 let smoothMouse = { x: 0, y: 0 };
 let isHovering = false;
 let frameId = 0;
+let scrollRefreshFrame = 0;
+let scrollRefreshTimeout = 0;
+let videoSectionTimeline = null;
+let videoSectionRebuildFrame = 0;
+let videoSectionRebuildTimeout = 0;
+
+function refreshScrollTriggers() {
+  if (!window.ScrollTrigger) return;
+
+  if (scrollRefreshFrame) {
+    cancelAnimationFrame(scrollRefreshFrame);
+  }
+
+  if (scrollRefreshTimeout) {
+    window.clearTimeout(scrollRefreshTimeout);
+  }
+
+  scrollRefreshFrame = requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+
+    scrollRefreshTimeout = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 180);
+  });
+}
+
+function scheduleVideoSectionRebuild() {
+  if (!window.ScrollTrigger || !window.gsap || !videoSection || !videoSticky || !videoCards.length) {
+    return;
+  }
+
+  if (videoSectionRebuildFrame) {
+    cancelAnimationFrame(videoSectionRebuildFrame);
+  }
+
+  if (videoSectionRebuildTimeout) {
+    window.clearTimeout(videoSectionRebuildTimeout);
+  }
+
+  videoSectionRebuildFrame = requestAnimationFrame(() => {
+    initVideoSection();
+
+    videoSectionRebuildTimeout = window.setTimeout(() => {
+      initVideoSection();
+    }, 180);
+  });
+}
 
 function applyMobileHeroVideo() {
   if (!heroVideos.length) return;
@@ -32,6 +84,9 @@ function applyMobileHeroVideo() {
     const source = video.querySelector("source");
     const defaultSrc = source?.dataset.defaultSrc || source?.getAttribute("src");
     const mobileSrc = video.dataset.mobileSrc;
+    const isPrimaryVideo =
+      !video.classList.contains("hero-video--blur") &&
+      !video.classList.contains("hero-video--reveal");
 
     if (!source || !defaultSrc || !mobileSrc) return;
 
@@ -39,13 +94,93 @@ function applyMobileHeroVideo() {
       source.dataset.defaultSrc = defaultSrc;
     }
 
-    const targetSrc = useMobileVideo ? mobileSrc : source.dataset.defaultSrc;
+    const targetSrc = useMobileVideo
+      ? isPrimaryVideo
+        ? mobileSrc
+        : ""
+      : source.dataset.defaultSrc;
 
-    if (source.getAttribute("src") !== targetSrc) {
-      source.setAttribute("src", targetSrc);
+    if ((source.getAttribute("src") || "") !== targetSrc) {
+      if (targetSrc) {
+        source.setAttribute("src", targetSrc);
+      } else {
+        source.removeAttribute("src");
+      }
+
       video.load();
     }
+
+    if (useMobileVideo && !isPrimaryVideo) {
+      video.pause();
+    }
   });
+
+  ensureHeroVideosPlayback();
+}
+
+function ensureHeroVideosPlayback() {
+  if (!heroVideos.length) return;
+
+  heroVideos.forEach((video) => {
+    const source = video.querySelector("source");
+    const sourceSrc = source?.getAttribute("src");
+
+    if (!sourceSrc) {
+      video.pause();
+      return;
+    }
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("autoplay", "");
+    video.preload = "auto";
+
+    const tryPlay = () => {
+      const playAttempt = video.play();
+
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {});
+      }
+    };
+
+    if (video.readyState < 2) {
+      video.addEventListener("loadeddata", tryPlay, { once: true });
+      video.addEventListener("canplay", tryPlay, { once: true });
+    } else {
+      tryPlay();
+    }
+  });
+}
+
+function ensurePrimaryHeroVideoPlayback({ reload = false } = {}) {
+  if (!heroPrimaryVideo) return;
+
+  const source = heroPrimaryVideo.querySelector("source");
+  const sourceSrc = source?.getAttribute("src");
+
+  if (!sourceSrc) return;
+
+  const tryPlay = () => {
+    const playAttempt = heroPrimaryVideo.play();
+
+    if (playAttempt && typeof playAttempt.catch === "function") {
+      playAttempt.catch(() => {});
+    }
+  };
+
+  if (reload || heroPrimaryVideo.readyState < 2) {
+    heroPrimaryVideo.load();
+    heroPrimaryVideo.addEventListener("loadeddata", tryPlay, { once: true });
+    heroPrimaryVideo.addEventListener("canplay", tryPlay, { once: true });
+    return;
+  }
+
+  tryPlay();
 }
 
 navLinks.forEach((link) => {
@@ -54,6 +189,120 @@ navLinks.forEach((link) => {
     link.classList.add("is-current");
   });
 });
+
+function closeMobileMenu() {
+  if (!mobileMenuToggle || !mobileMenuPanel) return;
+
+  document.body.classList.remove("mobile-menu-open");
+  mobileMenuToggle.classList.remove("is-open");
+  mobileMenuToggle.setAttribute("aria-expanded", "false");
+  mobileMenuToggle.setAttribute("aria-label", "Abrir menu");
+  mobileMenuPanel.setAttribute("aria-hidden", "true");
+}
+
+function openMobileMenu() {
+  if (!mobileMenuToggle || !mobileMenuPanel) return;
+
+  document.body.classList.add("mobile-menu-open");
+  mobileMenuToggle.classList.add("is-open");
+  mobileMenuToggle.setAttribute("aria-expanded", "true");
+  mobileMenuToggle.setAttribute("aria-label", "Fechar menu");
+  mobileMenuPanel.setAttribute("aria-hidden", "false");
+}
+
+function navigateFromMobileMenu(link) {
+  const targetId = link.getAttribute("href");
+
+  if (!targetId || !targetId.startsWith("#")) {
+    closeMobileMenu();
+    return;
+  }
+
+  closeMobileMenu();
+  const scrollingElement = document.scrollingElement || document.documentElement;
+  const runNavigation = () => {
+    const target = document.querySelector(targetId);
+    if (!target) return;
+
+    const topbarHeight = mobileMenuToggle?.closest(".site-topbar")?.offsetHeight || 0;
+    const offset = topbarHeight + 24;
+    const targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    const nextTop = Math.max(0, targetTop);
+    const startedAtTop = window.pageYOffset <= 4;
+
+    if (startedAtTop) {
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, nextTop);
+      scrollingElement.scrollTop = nextTop;
+
+      window.setTimeout(() => {
+        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+      }, 120);
+    } else {
+      window.scrollTo({
+        top: nextTop,
+        behavior: "smooth",
+      });
+
+      window.setTimeout(() => {
+        if (Math.abs(window.pageYOffset - nextTop) > 4) {
+          scrollingElement.scrollTop = nextTop;
+        }
+      }, 180);
+    }
+
+    if (window.history?.replaceState) {
+      window.history.replaceState(null, "", targetId);
+    } else {
+      window.location.hash = targetId;
+    }
+  };
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(runNavigation);
+  });
+}
+
+if (mobileMenuToggle && mobileMenuPanel) {
+  mobileMenuToggle.addEventListener("click", () => {
+    if (document.body.classList.contains("mobile-menu-open")) {
+      closeMobileMenu();
+      return;
+    }
+
+    openMobileMenu();
+  });
+
+  mobileMenuLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!desktopLayout.matches) {
+        event.preventDefault();
+        navigateFromMobileMenu(link);
+        return;
+      }
+
+      closeMobileMenu();
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      !desktopLayout.matches &&
+      document.body.classList.contains("mobile-menu-open") &&
+      !mobileMenuPanel.contains(event.target) &&
+      !mobileMenuToggle.contains(event.target)
+    ) {
+      closeMobileMenu();
+    }
+  });
+}
 
 function setHeroCenter() {
   if (!hero) return;
@@ -159,6 +408,9 @@ if (hero && revealLayer && maskCanvas && maskContext) {
       setHeroCenter();
       clearReveal();
     }
+
+    refreshScrollTriggers();
+    scheduleVideoSectionRebuild();
   });
 
   window.addEventListener("beforeunload", () => {
@@ -168,75 +420,32 @@ if (hero && revealLayer && maskCanvas && maskContext) {
   applyMobileHeroVideo();
 }
 
-function initScrollScene() {
-  if (!hero || !impactSection || !window.gsap || !window.ScrollTrigger || window.innerWidth <= 900) {
-    return;
+window.addEventListener("pageshow", () => {
+  ensureHeroVideosPlayback();
+  ensurePrimaryHeroVideoPlayback({ reload: true });
+  refreshScrollTriggers();
+  scheduleVideoSectionRebuild();
+});
+
+window.addEventListener("focus", () => {
+  ensureHeroVideosPlayback();
+  ensurePrimaryHeroVideoPlayback();
+  refreshScrollTriggers();
+  scheduleVideoSectionRebuild();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    ensureHeroVideosPlayback();
+    ensurePrimaryHeroVideoPlayback();
+    refreshScrollTriggers();
+    scheduleVideoSectionRebuild();
   }
+});
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  const impactTitle = impactSection.querySelector("h2");
-  const impactCards = gsap.utils.toArray(".impact-card");
-  const cardStartStates = [
-    { opacity: 0, filter: "blur(12px)", scale: 0.98, rotate: -1 },
-    { opacity: 0, filter: "blur(14px)", scale: 0.98, rotate: 0 },
-    { opacity: 0, filter: "blur(12px)", scale: 0.98, rotate: 1 },
-  ];
-
-  gsap.set(hero, { autoAlpha: 1, "--hero-scroll-blur-opacity": 0 });
-  gsap.set(".hero-content", { y: 0, opacity: 1, filter: "blur(0px)" });
-  gsap.set(impactSection, { opacity: 0, "--impact-blur": "18px" });
-  gsap.set(impactTitle, { opacity: 0, filter: "blur(8px)" });
-  gsap.set(impactCards, {
-    transformPerspective: 1200,
-    transformOrigin: "center bottom",
-    force3D: true,
-  });
-  impactCards.forEach((card, index) => {
-    gsap.set(card, cardStartStates[index] || cardStartStates[0]);
-  });
-
-  const timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".page-shell",
-      start: "top top",
-      end: "+=115%",
-      scrub: 0.24,
-      pin: hero,
-      pinSpacing: false,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-    },
-  });
-
-  timeline
-    .to(hero, { "--hero-scroll-blur-opacity": 1, autoAlpha: 0.08, duration: 0.95, ease: "none" }, 0)
-    .to(
-      ".hero-content",
-      { opacity: 0, filter: "blur(4px)", duration: 0.68, ease: "none" },
-      0
-    )
-    .to(impactSection, { opacity: 1, "--impact-blur": "28px", duration: 0.9, ease: "none" }, 0.05)
-    .to(
-      impactTitle,
-      { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "none" },
-      0.18
-    );
-
-  impactCards.forEach((card, index) => {
-    timeline.to(
-      card,
-      {
-        opacity: 1,
-        filter: "blur(0px)",
-        scale: 1,
-        rotate: 0,
-        duration: 0.24,
-        ease: "none",
-      },
-      0.22 + index * 0.04
-    );
-  });
+function initScrollScene() {
+  // Hero now scrolls with the page normally, without the pinned/scrubbed delay.
+  return;
 }
 
 initScrollScene();
@@ -420,6 +629,122 @@ function initVideoSection() {
   gsap.registerPlugin(ScrollTrigger);
   const isDesktop = desktopLayout.matches;
 
+  if (videoSectionTimeline) {
+    videoSectionTimeline.kill();
+    videoSectionTimeline = null;
+  }
+
+  ScrollTrigger.getAll()
+    .filter((trigger) => trigger.vars.trigger === videoSection || trigger.trigger === videoSection)
+    .forEach((trigger) => trigger.kill());
+
+  gsap.set([videoHeading, videoMarquee, ...videoCards], { clearProps: "all" });
+
+  if (!isDesktop) {
+    if (videoMedia) {
+      gsap.set(videoMedia, {
+        y: 0,
+        scale: 1,
+        opacity: 0.72,
+      });
+
+      gsap.to(videoMedia, {
+        yPercent: 8,
+        scale: 1.08,
+        opacity: 0.94,
+        ease: "none",
+        scrollTrigger: {
+          trigger: videoSection,
+          start: "top 88%",
+          end: "bottom top",
+          scrub: 0.35,
+        },
+      });
+    }
+
+    if (videoHeading) {
+      gsap.set(videoHeading, {
+        opacity: 0,
+        y: 26,
+        filter: "blur(14px)",
+        force3D: true,
+      });
+    }
+
+    if (videoMarquee) {
+      gsap.set(videoMarquee, {
+        opacity: 0,
+        y: 20,
+        filter: "blur(10px)",
+        force3D: true,
+      });
+    }
+
+    videoCards.forEach((card, index) => {
+      gsap.set(card, {
+        opacity: 0,
+        y: 46 + index * 8,
+        filter: "blur(16px)",
+        scale: 0.96,
+        force3D: true,
+        transformOrigin: "center center",
+      });
+    });
+
+    const mobileVideoTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: videoSection,
+        start: "top 86%",
+        end: "bottom 46%",
+        scrub: 0.24,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    if (videoHeading) {
+      mobileVideoTimeline.to(
+        videoHeading,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          ease: "none",
+          duration: 0.12,
+        }
+      , 0.02);
+    }
+
+    if (videoMarquee) {
+      mobileVideoTimeline.to(
+        videoMarquee,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          ease: "none",
+          duration: 0.12,
+        },
+        0.08
+      );
+    }
+
+    videoCards.forEach((card, index) => {
+      mobileVideoTimeline.to(
+        card,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          scale: 1,
+          ease: "none",
+          duration: 0.14,
+        }
+      , 0.14 + index * 0.1);
+    });
+
+    return;
+  }
+
   if (videoHeading) {
     gsap.set(videoHeading, {
       opacity: 0,
@@ -443,21 +768,19 @@ function initVideoSection() {
     });
   });
 
-  const sectionTimeline = gsap.timeline({
+  videoSectionTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: videoSection,
       start: "top top",
       end: "bottom bottom",
       scrub: 0.25,
-      pin: isDesktop ? videoSticky : false,
-      pinSpacing: false,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   });
 
   if (videoHeading) {
-    sectionTimeline.to(
+    videoSectionTimeline.to(
       videoHeading,
       {
         opacity: 1,
@@ -469,7 +792,7 @@ function initVideoSection() {
       0.04
     );
 
-    sectionTimeline.to(
+    videoSectionTimeline.to(
       videoHeading,
       {
         opacity: isDesktop ? 0.34 : 0.78,
@@ -482,7 +805,7 @@ function initVideoSection() {
     );
 
     if (isDesktop) {
-      sectionTimeline.to(
+      videoSectionTimeline.to(
         videoHeading,
         {
           opacity: 0,
@@ -497,7 +820,7 @@ function initVideoSection() {
   }
 
   videoCards.forEach((card, index) => {
-    sectionTimeline.to(
+    videoSectionTimeline.to(
       card,
       {
         opacity: 1,
@@ -525,51 +848,68 @@ function initSectionReveals() {
 
   if (revealHeadings.length) {
     gsap.set(revealHeadings, {
-      y: 26,
+      y: 34,
       opacity: 0,
-      filter: "blur(14px)",
+      filter: "blur(16px)",
       force3D: true,
     });
 
     revealHeadings.forEach((heading) => {
-      gsap.to(heading, {
-        y: 0,
-        opacity: 1,
-        filter: "blur(0px)",
-        ease: "none",
-        scrollTrigger: {
-          trigger: heading,
-          start: isDesktop ? "top 84%" : "top 88%",
-          end: isDesktop ? "top 48%" : "top 62%",
-          scrub: 0.3,
+      gsap.fromTo(
+        heading,
+        {
+          y: 34,
+          opacity: 0,
+          filter: "blur(16px)",
         },
-      });
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.85,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: isDesktop ? "top 88%" : "top 90%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
     });
   }
 
   if (revealCards.length) {
     gsap.set(revealCards, {
-      y: 42,
+      y: 52,
       opacity: 0,
-      filter: "blur(14px)",
-      scale: 0.97,
+      filter: "blur(18px)",
+      scale: 0.955,
       force3D: true,
     });
 
     revealCards.forEach((card) => {
-      gsap.to(card, {
-        y: 0,
-        opacity: 1,
-        filter: "blur(0px)",
-        scale: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: card,
-          start: isDesktop ? "top 88%" : "top 90%",
-          end: isDesktop ? "top 58%" : "top 68%",
-          scrub: 0.28,
+      gsap.fromTo(
+        card,
+        {
+          y: 52,
+          opacity: 0,
+          filter: "blur(18px)",
+          scale: 0.955,
         },
-      });
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          scale: 1,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: isDesktop ? "top 90%" : "top 92%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
     });
   }
 }
@@ -578,6 +918,13 @@ initSectionReveals();
 
 if (videoMedia && window.ScrollTrigger) {
   videoMedia.addEventListener("loadedmetadata", () => {
-    ScrollTrigger.refresh();
+    scheduleVideoSectionRebuild();
   });
 }
+
+desktopLayout.addEventListener("change", scheduleVideoSectionRebuild);
+desktopLayout.addEventListener("change", () => {
+  if (desktopLayout.matches) {
+    closeMobileMenu();
+  }
+});
