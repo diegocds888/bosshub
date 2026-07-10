@@ -47,7 +47,7 @@
 
     <main class="page-shell">
       <section class="hero" id="inicio" aria-label="Hero da landing page">
-        <video class="hero-video" autoplay loop muted playsinline preload="auto" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
+        <video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
           <source src="assets/videos/pagina2.mp4" type="video/mp4" />
         </video>
         <div class="hero-scroll-blur" aria-hidden="true">
@@ -226,6 +226,8 @@
               <img
                 src="assets/img/mascot-command-center.jpeg"
                 alt="Mascote da Boss no centro de um ecossistema de ferramentas de IA"
+                loading="lazy"
+                decoding="async"
               />
             </figure>
 
@@ -234,12 +236,12 @@
                 <div class="story-media-card__frame">
                   <video
                     class="story-media-card__video"
-                    src="assets/videos/hailuo-ilimitado.mp4"
+                    data-lazy-src="assets/videos/hailuo-ilimitado.mp4"
                     autoplay
                     muted
                     loop
                     playsinline
-                    preload="auto"
+                    preload="none"
                   ></video>
                 </div>
                 <div class="story-media-card__label">
@@ -252,12 +254,12 @@
                 <div class="story-media-card__frame">
                   <video
                     class="story-media-card__video"
-                    src="assets/videos/kling-ilimitado.mp4"
+                    data-lazy-src="assets/videos/kling-ilimitado.mp4"
                     autoplay
                     muted
                     loop
                     playsinline
-                    preload="auto"
+                    preload="none"
                   ></video>
                 </div>
                 <div class="story-media-card__label">
@@ -270,12 +272,12 @@
                 <div class="story-media-card__frame">
                   <video
                     class="story-media-card__video"
-                    src="assets/videos/veo-destaque.mp4"
+                    data-lazy-src="assets/videos/veo-destaque.mp4"
                     autoplay
                     muted
                     loop
                     playsinline
-                    preload="auto"
+                    preload="none"
                   ></video>
                 </div>
                 <div class="story-media-card__label">
@@ -288,12 +290,12 @@
                 <div class="story-media-card__frame">
                   <video
                     class="story-media-card__video"
-                    src="assets/videos/luma-ilimitado.mp4"
+                    data-lazy-src="assets/videos/luma-ilimitado.mp4"
                     autoplay
                     muted
                     loop
                     playsinline
-                    preload="auto"
+                    preload="none"
                   ></video>
                 </div>
                 <div class="story-media-card__label">
@@ -306,12 +308,12 @@
                 <div class="story-media-card__frame">
                   <video
                     class="story-media-card__video"
-                    src="assets/videos/elevenlabs-ilimitado.mp4"
+                    data-lazy-src="assets/videos/elevenlabs-ilimitado.mp4"
                     autoplay
                     muted
                     loop
                     playsinline
-                    preload="auto"
+                    preload="none"
                   ></video>
                 </div>
                 <div class="story-media-card__label">
@@ -328,12 +330,12 @@
         <div class="video-section__sticky">
           <video
             class="video-section__media"
-            src="assets/videos/paginasadasd.mp4"
+            data-lazy-src="assets/videos/paginasadasd.mp4"
             autoplay
             muted
             loop
             playsinline
-            preload="auto"
+            preload="none"
           ></video>
 
             <div class="video-section__cards">
@@ -343,26 +345,26 @@
 
             <div class="tools-marquee" aria-label="Ferramentas disponiveis">
               <div class="tools-marquee__track">
-                <span class="tool-logo"><img src="assets/logos/openai.png" alt="OpenAI" /></span>
-                <span class="tool-logo"><img src="assets/logos/envato.png" alt="Envato" /></span>
-                <span class="tool-logo"><img src="assets/logos/gemini.png" alt="Gemini" /></span>
-                <span class="tool-logo"><img src="assets/logos/hailuo.png" alt="Hailuo AI" /></span>
-                <span class="tool-logo"><img src="assets/logos/midjourney.png" alt="Midjourney" /></span>
-                <span class="tool-logo"><img src="assets/logos/capcut.png" alt="CapCut" /></span>
-                <span class="tool-logo"><img src="assets/logos/canva.png" alt="Canva" /></span>
-                <span class="tool-logo"><img src="assets/logos/kling.png" alt="Kling" /></span>
-                <span class="tool-logo"><img src="assets/logos/leonardo.png" alt="Leonardo AI" /></span>
-                <span class="tool-logo"><img src="assets/logos/suno.png" alt="Suno" /></span>
-                <span class="tool-logo"><img src="assets/logos/openai.png" alt="OpenAI" /></span>
-                <span class="tool-logo"><img src="assets/logos/envato.png" alt="Envato" /></span>
-                <span class="tool-logo"><img src="assets/logos/gemini.png" alt="Gemini" /></span>
-                <span class="tool-logo"><img src="assets/logos/hailuo.png" alt="Hailuo AI" /></span>
-                <span class="tool-logo"><img src="assets/logos/midjourney.png" alt="Midjourney" /></span>
-                <span class="tool-logo"><img src="assets/logos/capcut.png" alt="CapCut" /></span>
-                <span class="tool-logo"><img src="assets/logos/canva.png" alt="Canva" /></span>
-                <span class="tool-logo"><img src="assets/logos/kling.png" alt="Kling" /></span>
-                <span class="tool-logo"><img src="assets/logos/leonardo.png" alt="Leonardo AI" /></span>
-                <span class="tool-logo"><img src="assets/logos/suno.png" alt="Suno" /></span>
+                <span class="tool-logo"><img src="assets/logos/openai.png" alt="OpenAI" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/envato.png" alt="Envato" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/gemini.png" alt="Gemini" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/hailuo.png" alt="Hailuo AI" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/midjourney.png" alt="Midjourney" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/capcut.png" alt="CapCut" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/canva.png" alt="Canva" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/kling.png" alt="Kling" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/leonardo.png" alt="Leonardo AI" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/suno.png" alt="Suno" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/openai.png" alt="OpenAI" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/envato.png" alt="Envato" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/gemini.png" alt="Gemini" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/hailuo.png" alt="Hailuo AI" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/midjourney.png" alt="Midjourney" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/capcut.png" alt="CapCut" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/canva.png" alt="Canva" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/kling.png" alt="Kling" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/leonardo.png" alt="Leonardo AI" loading="lazy" decoding="async" /></span>
+                <span class="tool-logo"><img src="assets/logos/suno.png" alt="Suno" loading="lazy" decoding="async" /></span>
               </div>
             </div>
 
@@ -414,6 +416,8 @@
               <img
                 src="assets/images/heromobile.png"
                 alt="Painel da Ferramentas Boss aberto no celular"
+                loading="lazy"
+                decoding="async"
               />
             </figure>
         </div>

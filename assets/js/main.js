@@ -20,6 +20,7 @@ const revealHeadings = document.querySelectorAll(".reveal-heading");
 const revealCards = document.querySelectorAll(".reveal-card");
 const heroVideos = document.querySelectorAll(".hero video[data-mobile-src]");
 const heroPrimaryVideo = document.querySelector(".hero > .hero-video");
+const lazyAutoplayVideos = document.querySelectorAll("video[data-lazy-src]");
 const finePointer = window.matchMedia("(pointer: fine)");
 const desktopLayout = window.matchMedia("(min-width: 901px)");
 
@@ -32,6 +33,7 @@ let scrollRefreshTimeout = 0;
 let videoSectionTimeline = null;
 let videoSectionRebuildFrame = 0;
 let videoSectionRebuildTimeout = 0;
+let lazyVideoObserver = null;
 
 function refreshScrollTriggers() {
   if (!window.ScrollTrigger) return;
@@ -181,6 +183,91 @@ function ensurePrimaryHeroVideoPlayback({ reload = false } = {}) {
   }
 
   tryPlay();
+}
+
+function loadLazyVideo(video) {
+  if (!video || video.dataset.loaded === "true") return;
+
+  const src = video.dataset.lazySrc;
+  if (!src) return;
+
+  video.src = src;
+  video.dataset.loaded = "true";
+  video.load();
+}
+
+function playManagedVideo(video) {
+  if (!video) return;
+
+  const ensurePlayback = () => {
+    const playAttempt = video.play();
+
+    if (playAttempt && typeof playAttempt.catch === "function") {
+      playAttempt.catch(() => {});
+    }
+  };
+
+  if (video.dataset.loaded !== "true") {
+    loadLazyVideo(video);
+  }
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.autoplay = true;
+
+  if (video.readyState < 2) {
+    video.addEventListener("loadeddata", ensurePlayback, { once: true });
+    video.addEventListener("canplay", ensurePlayback, { once: true });
+  } else {
+    ensurePlayback();
+  }
+}
+
+function initLazyAutoplayVideos() {
+  if (!lazyAutoplayVideos.length) return;
+
+  if (lazyVideoObserver) {
+    lazyVideoObserver.disconnect();
+  }
+
+  const fallbackLoadAll = () => {
+    lazyAutoplayVideos.forEach((video) => {
+      playManagedVideo(video);
+    });
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    fallbackLoadAll();
+    return;
+  }
+
+  lazyVideoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+
+        if (entry.isIntersecting) {
+          playManagedVideo(video);
+          return;
+        }
+
+        if (!video.paused) {
+          video.pause();
+        }
+      });
+    },
+    {
+      root: null,
+      rootMargin: "320px 0px",
+      threshold: 0.12,
+    }
+  );
+
+  lazyAutoplayVideos.forEach((video) => {
+    lazyVideoObserver.observe(video);
+  });
 }
 
 navLinks.forEach((link) => {
@@ -378,6 +465,7 @@ function animateReveal() {
 }
 
 if (hero && revealLayer && maskCanvas && maskContext) {
+  initLazyAutoplayVideos();
   applyMobileHeroVideo();
   resizeCanvas();
   setHeroCenter();
@@ -417,6 +505,7 @@ if (hero && revealLayer && maskCanvas && maskContext) {
     cancelAnimationFrame(frameId);
   });
 } else {
+  initLazyAutoplayVideos();
   applyMobileHeroVideo();
 }
 
