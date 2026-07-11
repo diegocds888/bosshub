@@ -34,6 +34,26 @@ let videoSectionTimeline = null;
 let videoSectionRebuildFrame = 0;
 let videoSectionRebuildTimeout = 0;
 let lazyVideoObserver = null;
+let lastViewportWidth = window.innerWidth;
+
+function isInsideVideoSection(target) {
+  return target instanceof Element && videoSection?.contains(target);
+}
+
+function killVideoSectionAnimations() {
+  if (!window.gsap || !window.ScrollTrigger || !videoSection) return;
+
+  if (videoSectionTimeline) {
+    videoSectionTimeline.kill();
+    videoSectionTimeline = null;
+  }
+
+  ScrollTrigger.getAll()
+    .filter((trigger) => trigger.trigger === videoSection || isInsideVideoSection(trigger.trigger))
+    .forEach((trigger) => trigger.kill());
+
+  gsap.killTweensOf([videoMedia, videoHeading, videoMarquee, ...videoCards]);
+}
 
 function refreshScrollTriggers() {
   if (!window.ScrollTrigger) return;
@@ -72,7 +92,7 @@ function scheduleVideoSectionRebuild() {
     initVideoSection();
 
     videoSectionRebuildTimeout = window.setTimeout(() => {
-      initVideoSection();
+      ScrollTrigger.refresh();
     }, 180);
   });
 }
@@ -260,7 +280,7 @@ function initLazyAutoplayVideos() {
     },
     {
       root: null,
-      rootMargin: "320px 0px",
+      rootMargin: "900px 0px",
       threshold: 0.12,
     }
   );
@@ -489,6 +509,14 @@ if (hero && revealLayer && maskCanvas && maskContext) {
   });
 
   window.addEventListener("resize", () => {
+    const currentWidth = window.innerWidth;
+    const widthChanged = Math.abs(currentWidth - lastViewportWidth) > 8;
+    lastViewportWidth = currentWidth;
+
+    if (!widthChanged && !desktopLayout.matches) {
+      return;
+    }
+
     applyMobileHeroVideo();
     resizeCanvas();
 
@@ -513,14 +541,12 @@ window.addEventListener("pageshow", () => {
   ensureHeroVideosPlayback();
   ensurePrimaryHeroVideoPlayback({ reload: true });
   refreshScrollTriggers();
-  scheduleVideoSectionRebuild();
 });
 
 window.addEventListener("focus", () => {
   ensureHeroVideosPlayback();
   ensurePrimaryHeroVideoPlayback();
   refreshScrollTriggers();
-  scheduleVideoSectionRebuild();
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -528,7 +554,6 @@ document.addEventListener("visibilitychange", () => {
     ensureHeroVideosPlayback();
     ensurePrimaryHeroVideoPlayback();
     refreshScrollTriggers();
-    scheduleVideoSectionRebuild();
   }
 });
 
@@ -561,7 +586,7 @@ function initMobileImpactSection() {
         scrollTrigger: {
           trigger: impactTitle,
           start: "top 88%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       }
     );
@@ -588,7 +613,7 @@ function initMobileImpactSection() {
         scrollTrigger: {
           trigger: card,
           start: "top 90%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       }
     );
@@ -607,7 +632,7 @@ function initMobileImpactSection() {
         scrollTrigger: {
           trigger: impactCta,
           start: "top 92%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       }
     );
@@ -663,7 +688,7 @@ function initStorySections() {
         scrollTrigger: {
           trigger: section,
           start: "top 84%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       }
     );
@@ -709,7 +734,7 @@ function initPrinciplesSection() {
         scrollTrigger: {
           trigger: ".principles-section",
           start: "top 86%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       });
     }
@@ -750,7 +775,7 @@ function initPrinciplesSection() {
         scrollTrigger: {
           trigger: ".principles-section",
           start: "top 78%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       });
 }
@@ -771,14 +796,7 @@ function initVideoSection() {
   gsap.registerPlugin(ScrollTrigger);
   const isDesktop = desktopLayout.matches;
 
-  if (videoSectionTimeline) {
-    videoSectionTimeline.kill();
-    videoSectionTimeline = null;
-  }
-
-  ScrollTrigger.getAll()
-    .filter((trigger) => trigger.vars.trigger === videoSection || trigger.trigger === videoSection)
-    .forEach((trigger) => trigger.kill());
+  killVideoSectionAnimations();
 
   gsap.set([videoHeading, videoMarquee, ...videoCards], { clearProps: "all" });
 
@@ -788,18 +806,16 @@ function initVideoSection() {
         y: 26,
         scale: 0.98,
         opacity: 0.72,
-        filter: "blur(8px)",
       }, {
         y: 0,
         scale: 1,
         opacity: 1,
-        filter: "blur(0px)",
         duration: 0.8,
         ease: "power2.out",
         scrollTrigger: {
           trigger: videoSection,
           start: "top 88%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       });
     }
@@ -808,7 +824,6 @@ function initVideoSection() {
       gsap.set(videoHeading, {
         opacity: 0,
         y: 26,
-        filter: "blur(14px)",
         force3D: true,
       });
     }
@@ -817,7 +832,6 @@ function initVideoSection() {
       gsap.set(videoMarquee, {
         opacity: 0,
         y: 20,
-        filter: "blur(10px)",
         force3D: true,
       });
     }
@@ -826,7 +840,6 @@ function initVideoSection() {
       gsap.set(card, {
         opacity: 0,
         y: 46 + index * 8,
-        filter: "blur(16px)",
         scale: 0.96,
         force3D: true,
         transformOrigin: "center center",
@@ -837,13 +850,12 @@ function initVideoSection() {
       gsap.to(videoHeading, {
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         duration: 0.62,
         ease: "power2.out",
         scrollTrigger: {
           trigger: videoSection,
           start: "top 84%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       });
     }
@@ -852,13 +864,12 @@ function initVideoSection() {
       gsap.to(videoMarquee, {
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         duration: 0.62,
         ease: "power2.out",
         scrollTrigger: {
           trigger: videoSection,
           start: "top 82%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
       });
     }
@@ -867,14 +878,13 @@ function initVideoSection() {
       gsap.to(card, {
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         scale: 1,
         duration: 0.66,
         ease: "power2.out",
         scrollTrigger: {
           trigger: card,
           start: "top 92%",
-          toggleActions: "play none none reverse",
+          toggleActions: "play none none none",
         },
         delay: index * 0.04,
       });
@@ -1009,7 +1019,7 @@ function initSectionReveals() {
           scrollTrigger: {
             trigger: heading,
             start: isDesktop ? "top 88%" : "top 90%",
-            toggleActions: "play none none reverse",
+            toggleActions: isDesktop ? "play none none reverse" : "play none none none",
           },
         }
       );
@@ -1044,7 +1054,7 @@ function initSectionReveals() {
           scrollTrigger: {
             trigger: card,
             start: isDesktop ? "top 90%" : "top 92%",
-            toggleActions: "play none none reverse",
+            toggleActions: isDesktop ? "play none none reverse" : "play none none none",
           },
         }
       );
@@ -1056,7 +1066,7 @@ initSectionReveals();
 
 if (videoMedia && window.ScrollTrigger) {
   videoMedia.addEventListener("loadedmetadata", () => {
-    scheduleVideoSectionRebuild();
+    refreshScrollTriggers();
   });
 }
 
