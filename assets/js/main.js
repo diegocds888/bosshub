@@ -802,28 +802,19 @@ function initVideoSection() {
 
   if (!isDesktop) {
     if (videoMedia) {
-      gsap.fromTo(videoMedia, {
-        y: 26,
-        scale: 0.98,
-        opacity: 0.72,
-      }, {
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: videoSection,
-          start: "top 88%",
-          toggleActions: "play none none none",
-        },
+      gsap.set(videoMedia, {
+        y: 18,
+        scale: 0.985,
+        opacity: 0.82,
+        force3D: true,
       });
     }
 
     if (videoHeading) {
       gsap.set(videoHeading, {
         opacity: 0,
-        y: 26,
+        y: 24,
+        filter: "blur(10px)",
         force3D: true,
       });
     }
@@ -831,7 +822,8 @@ function initVideoSection() {
     if (videoMarquee) {
       gsap.set(videoMarquee, {
         opacity: 0,
-        y: 20,
+        y: 22,
+        filter: "blur(10px)",
         force3D: true,
       });
     }
@@ -839,55 +831,79 @@ function initVideoSection() {
     videoCards.forEach((card, index) => {
       gsap.set(card, {
         opacity: 0,
-        y: 46 + index * 8,
-        scale: 0.96,
+        y: 42 + index * 10,
+        filter: "blur(14px)",
+        scale: 0.965,
         force3D: true,
         transformOrigin: "center center",
       });
     });
 
-    if (videoHeading) {
-      gsap.to(videoHeading, {
-        opacity: 1,
-        y: 0,
-        duration: 0.62,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: videoSection,
-          start: "top 84%",
-          toggleActions: "play none none none",
+    videoSectionTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: videoSection,
+        start: "top 88%",
+        end: "bottom 70%",
+        scrub: 0.28,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    if (videoMedia) {
+      videoSectionTimeline.to(
+        videoMedia,
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          ease: "none",
+          duration: 0.2,
         },
-      });
+        0
+      );
+    }
+
+    if (videoHeading) {
+      videoSectionTimeline.to(
+        videoHeading,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          ease: "none",
+          duration: 0.16,
+        },
+        0.04
+      );
     }
 
     if (videoMarquee) {
-      gsap.to(videoMarquee, {
-        opacity: 1,
-        y: 0,
-        duration: 0.62,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: videoSection,
-          start: "top 82%",
-          toggleActions: "play none none none",
+      videoSectionTimeline.to(
+        videoMarquee,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          ease: "none",
+          duration: 0.16,
         },
-      });
+        0.14
+      );
     }
 
     videoCards.forEach((card, index) => {
-      gsap.to(card, {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.66,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 92%",
-          toggleActions: "play none none none",
+      videoSectionTimeline.to(
+        card,
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          scale: 1,
+          ease: "none",
+          duration: 0.18,
         },
-        delay: index * 0.04,
-      });
+        0.24 + index * 0.14
+      );
     });
 
     return;
