@@ -795,6 +795,7 @@ function initVideoSection() {
 
   gsap.registerPlugin(ScrollTrigger);
   const isDesktop = desktopLayout.matches;
+  videoSection.classList.toggle("video-section--animated", isDesktop);
 
   killVideoSectionAnimations();
 
@@ -937,7 +938,7 @@ function initVideoSection() {
       trigger: videoSection,
       start: "top top",
       end: "bottom bottom",
-      scrub: 0.25,
+      scrub: 0.32,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
@@ -959,28 +960,26 @@ function initVideoSection() {
     videoSectionTimeline.to(
       videoHeading,
       {
-        opacity: isDesktop ? 0.34 : 0.78,
+        opacity: 0.42,
         y: -10,
-        filter: isDesktop ? "blur(2px)" : "blur(0px)",
+        filter: "blur(2px)",
         ease: "none",
-        duration: 0.2,
+        duration: 0.18,
       },
-      isDesktop ? 0.42 : 0.48
+      0.5
     );
 
-    if (isDesktop) {
-      videoSectionTimeline.to(
-        videoHeading,
-        {
-          opacity: 0,
-          y: -30,
-          filter: "blur(8px)",
-          ease: "none",
-          duration: 0.16,
-        },
-        0.78
-      );
-    }
+    videoSectionTimeline.to(
+      videoHeading,
+      {
+        opacity: 0,
+        y: -28,
+        filter: "blur(8px)",
+        ease: "none",
+        duration: 0.16,
+      },
+      0.78
+    );
   }
 
   videoCards.forEach((card, index) => {
@@ -993,9 +992,9 @@ function initVideoSection() {
         filter: "blur(0px)",
         scale: 1,
         ease: "none",
-        duration: 0.16,
+        duration: 0.2,
       },
-      0.14 + index * 0.16
+      0.16 + index * 0.19
     );
   });
 }
