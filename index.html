@@ -7,180 +7,119 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <svg class="glass-filter-svg" aria-hidden="true" focusable="false">
-      <defs>
-        <filter
-          id="card-liquid-glass"
-          x="0%"
-          y="0%"
-          width="100%"
-          height="100%"
-          color-interpolation-filters="sRGB"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.05 0.05"
-            numOctaves="1"
-            seed="1"
-            result="turbulence"
-          />
-          <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="blurredNoise"
-            scale="70"
-            xChannelSelector="R"
-            yChannelSelector="B"
-            result="displaced"
-          />
-          <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
-          <feComposite in="finalBlur" in2="finalBlur" operator="over" />
-        </filter>
-      </defs>
-    </svg>
+    <main class="boss-page" id="top">
+      <header class="boss-nav" data-nav>
+        <a class="boss-nav__brand" href="#inicio" aria-label="Ferramentas Boss">FERRAMENTAS BOSS</a>
 
-    <main class="page-shell" id="top">
-      <section class="hero" id="inicio" aria-label="Hero da landing page">
-        <video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
-          <source src="assets/videos/pagina2.mp4" type="video/mp4" />
-        </video>
-        <div class="hero-scroll-blur" aria-hidden="true">
-          <video class="hero-video hero-video--blur" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
-            <source src="assets/videos/pagina2.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="hero-reveal" aria-hidden="true">
-          <video class="hero-video hero-video--reveal" autoplay loop muted playsinline preload="metadata" poster="assets/images/hero-bear.jpeg" aria-hidden="true" data-mobile-src="assets/videos/0706.mp4">
-            <source src="assets/videos/pagina2.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <canvas class="hero-mask-canvas" aria-hidden="true"></canvas>
+        <nav class="boss-nav__links" aria-label="Navega&ccedil;&atilde;o principal">
+          <a href="#inicio">In&iacute;cio</a>
+          <a href="#ferramentas">Ferramentas</a>
+          <a href="#oferta">Pre&ccedil;os</a>
+          <a href="#faq">FAQ</a>
+        </nav>
 
-        <header class="site-topbar">
-          <a class="site-brand" href="#inicio">Ferramentas Boss</a>
+        <a class="boss-nav__cta" href="#oferta">Come&ccedil;ar agora</a>
 
-          <button
-            class="mobile-menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-menu-panel"
-            aria-label="Abrir menu"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+        <button class="boss-menu" type="button" aria-expanded="false" aria-controls="boss-drawer" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
 
-          <nav class="main-nav" aria-label="Navega&ccedil;&atilde;o principal">
-            <a class="is-current" href="#inicio">In&iacute;cio</a>
-            <a href="#ferramentas">Ferramentas</a>
-            <a href="#oferta">Pre&ccedil;os</a>
-            <a href="#faq">FAQ</a>
-          </nav>
+      <div class="boss-drawer" id="boss-drawer" aria-hidden="true">
+        <nav class="boss-drawer__links" aria-label="Menu mobile">
+          <a href="#inicio">In&iacute;cio</a>
+          <a href="#ferramentas">Ferramentas</a>
+          <a href="#oferta">Pre&ccedil;os</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="boss-button boss-button--wide" href="#oferta">Come&ccedil;ar agora</a>
+      </div>
 
-          <a class="topbar-cta" href="#oferta">Come&ccedil;ar agora</a>
-        </header>
-
-        <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
-          <nav class="mobile-menu-nav" aria-label="Menu mobile">
-            <a href="#inicio">In&iacute;cio</a>
-            <a href="#ferramentas">Ferramentas</a>
-            <a href="#oferta">Pre&ccedil;os</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-
-          <a class="mobile-menu-cta" href="#oferta">Come&ccedil;ar agora</a>
-        </div>
-
-        <div class="hero-content">
-          <div class="hero-copy">
-            <p class="section-chip">
-              <span aria-hidden="true"></span>
-              Acesso ilimitado
-            </p>
-
-            <h1>
+      <section class="boss-hero" id="inicio" aria-label="Hero da landing page">
+        <div class="boss-hero__shell">
+          <div class="boss-hero__copy">
+            <p class="boss-pill" data-hero-item><span></span>Acesso ilimitado</p>
+            <h1 data-hero-item>
               Pare de pagar caro por ferramenta.
               <span>Tenha acesso ilimitado</span> &agrave;s melhores IAs
               em um s&oacute; lugar.
             </h1>
-
-            <p class="hero-subtitle">
+            <p class="boss-hero__lead" data-hero-item>
               ChatGPT, Veo 3, Kling, Midjourney, Suno, Canva Pro, CapCut Pro,
               Kalodata, Envato e muito mais com login pr&oacute;prio, estabilidade real e suporte humano.
             </p>
-
-            <a class="hero-cta" href="#oferta">Quero acessar agora</a>
-          </div>
-
-          <div class="hero-visual">
-            <div class="image-slot"></div>
-
-            <ul class="hero-bullets" aria-label="Destaques do kit">
+            <div class="boss-hero__actions" data-hero-item>
+              <a class="boss-button" href="#oferta">Quero acessar agora</a>
+              <a class="boss-hero__plan" href="#oferta">Ver planos <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <ul class="boss-trust" aria-label="Destaques do kit" data-hero-item>
               <li>Acesso liberado na hora</li>
               <li>Sem burocracia</li>
               <li>Suporte humano</li>
             </ul>
           </div>
+          <div class="boss-hero__visual" aria-hidden="true">
+            <div class="boss-hero__orb"></div>
+            <img src="assets/images/hero-bear.jpeg" alt="" decoding="async" fetchpriority="high" />
+          </div>
         </div>
       </section>
 
-      <section class="main-vsl-section" id="vsl" aria-label="Video principal de vendas">
-        <div class="main-vsl-shell">
-          <div class="main-vsl-copy reveal-heading">
-            <p class="main-vsl-eyebrow">VSL principal</p>
+      <section class="boss-section boss-vsl" id="vsl" aria-label="Video principal de vendas">
+        <div class="boss-shell boss-split">
+          <div class="boss-copy" data-reveal>
+            <p class="boss-pill"><span></span>VSL principal</p>
             <h2>Entenda como a Boss pode substituir dezenas de assinaturas em um s&oacute; acesso</h2>
             <p>
               Apresente aqui a dor, a solu&ccedil;&atilde;o, os diferenciais da estrutura
               e a oferta completa para conduzir o visitante at&eacute; a decis&atilde;o.
             </p>
           </div>
-
-          <div class="main-vsl-frame reveal-card">
-            <video class="main-vsl-video" controls playsinline preload="none"></video>
-            <div class="main-vsl-placeholder">
-              <strong>Espa&ccedil;o para v&iacute;deo</strong>
-              <span>VSL principal</span>
-            </div>
+          <div class="boss-video-card" data-reveal>
+            <button class="boss-play" type="button" aria-label="Espa&ccedil;o para v&iacute;deo"></button>
+            <strong>Espa&ccedil;o para v&iacute;deo</strong>
+            <span>VSL principal</span>
           </div>
         </div>
       </section>
 
-      <section class="impact-section" aria-label="Problemas que o cliente vive hoje">
-        <div class="impact-inner">
-          <p class="impact-eyebrow">O problema</p>
-          <h2>Se voc&ecirc; trabalha com TikTok Shop, cria&ccedil;&atilde;o com I.A, tr&aacute;fego ou vendas online, provavelmente j&aacute; viveu isso:</h2>
+      <section class="boss-section boss-problem" aria-label="Problemas que o cliente vive hoje">
+        <div class="boss-shell">
+          <div class="boss-heading" data-reveal>
+            <p class="boss-pill"><span></span>O problema</p>
+            <h2>Se voc&ecirc; trabalha com TikTok Shop, cria&ccedil;&atilde;o com I.A, tr&aacute;fego ou vendas online, provavelmente j&aacute; viveu isso:</h2>
+          </div>
 
-          <div class="impact-cards">
-              <article class="impact-card">
-                <span class="impact-icon impact-icon-plus" aria-hidden="true"></span>
-                <span class="impact-kicker">Assinaturas demais</span>
-                <h3>Mais de R$20.000 por m&ecirc;s em stack premium</h3>
-                <p>
-                  Quando voc&ecirc; soma IA, design, v&iacute;deo, &aacute;udio, assets e espionagem,
-                  o custo mensal pode passar f&aacute;cil de vinte mil reais.
-                </p>
-              </article>
-
-            <article class="impact-card impact-card-main">
-              <span class="impact-icon impact-icon-ring" aria-hidden="true"></span>
-              <span class="impact-kicker">Instabilidade</span>
+          <div class="boss-grid boss-grid--three">
+            <article class="boss-card" data-reveal>
+              <span class="boss-card__index">01</span>
+              <p class="boss-card__kicker">Assinaturas demais</p>
+              <h3>Mais de R$20.000 por m&ecirc;s em stack premium</h3>
+              <p>
+                Quando voc&ecirc; soma IA, design, v&iacute;deo, &aacute;udio, assets e espionagem,
+                o custo mensal pode passar f&aacute;cil de vinte mil reais.
+              </p>
+            </article>
+            <article class="boss-card" data-reveal>
+              <span class="boss-card__index">02</span>
+              <p class="boss-card__kicker">Instabilidade</p>
               <h3>Rateios que caem, painel lento e suporte que some</h3>
               <p>
                 Conta clonada, senha trocada, travamento no meio da demanda
                 e dor de cabe&ccedil;a bem quando voc&ecirc; precisa entregar.
               </p>
             </article>
-
-            <article class="impact-card">
-              <span class="impact-icon impact-icon-cross" aria-hidden="true"></span>
-              <span class="impact-kicker">Caos operacional</span>
+            <article class="boss-card" data-reveal>
+              <span class="boss-card__index">03</span>
+              <p class="boss-card__kicker">Caos operacional</p>
               <h3>Dez plataformas, dez logins, dez cobran&ccedil;as</h3>
               <p>
                 Voc&ecirc; perde tempo, foco e dinheiro pulando entre ferramentas
@@ -189,205 +128,94 @@
             </article>
           </div>
 
-          <p class="impact-turn reveal-heading">
-            Se voc&ecirc; est&aacute; cansado disso, presta aten&ccedil;&atilde;o nos pr&oacute;ximos segundos.
-            O que vem agora foi feito exatamente para resolver esse problema.
-          </p>
-
-          <a class="impact-cta reveal-card" href="#oferta">Quero acesso agora</a>
-        </div>
-      </section>
-
-      <section class="story-section" id="solucao" aria-label="Apresenta&ccedil;&atilde;o da solu&ccedil;&atilde;o">
-        <div class="story-sticky">
-          <div class="story-inner">
-            <p class="story-eyebrow">Ecossistema Boss</p>
-
-            <div class="story-tour-block">
-              <div class="story-tour-copy reveal-heading">
-                <p class="story-tour-eyebrow">Tour do painel</p>
-                <h2>Veja por dentro a experi&ecirc;ncia de uso da plataforma</h2>
-                <p>
-                  Mostre aqui o painel por dentro, os acessos, a navega&ccedil;&atilde;o
-                  e como as ferramentas ficam organizadas na pr&aacute;tica.
-                </p>
-              </div>
-
-              <div class="story-tour-frame reveal-card">
-                <video class="story-tour-video" controls playsinline preload="none"></video>
-                <div class="story-tour-placeholder">
-                  <strong>Espa&ccedil;o para v&iacute;deo</strong>
-                  <span>Tour do painel</span>
-                </div>
-              </div>
-            </div>
-
-            <figure class="story-hero-visual reveal-card">
-              <img
-                src="assets/img/mascot-command-center.jpeg"
-                alt="Mascote da Boss no centro de um ecossistema de ferramentas de IA"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-
-            <div class="story-showcase" aria-label="Espa&ccedil;os para videos das ferramentas">
-              <article class="story-media-card story-media-card--small">
-                <div class="story-media-card__frame">
-                  <video
-                    class="story-media-card__video"
-                    data-lazy-src="assets/videos/hailuo-ilimitado.mp4"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                  ></video>
-                </div>
-                <div class="story-media-card__label">
-                  <strong>HAILUO</strong>
-                  <span>ilimitado</span>
-                </div>
-              </article>
-
-              <article class="story-media-card story-media-card--medium">
-                <div class="story-media-card__frame">
-                  <video
-                    class="story-media-card__video"
-                    data-lazy-src="assets/videos/kling-ilimitado.mp4"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                  ></video>
-                </div>
-                <div class="story-media-card__label">
-                  <strong>KLING</strong>
-                  <span>ilimitado</span>
-                </div>
-              </article>
-
-              <article class="story-media-card story-media-card--featured">
-                <div class="story-media-card__frame">
-                  <video
-                    class="story-media-card__video"
-                    data-lazy-src="assets/videos/veo-destaque.mp4"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                  ></video>
-                </div>
-                <div class="story-media-card__label">
-                  <strong>VEO</strong>
-                  <span>em destaque</span>
-                </div>
-              </article>
-
-              <article class="story-media-card story-media-card--medium">
-                <div class="story-media-card__frame">
-                  <video
-                    class="story-media-card__video"
-                    data-lazy-src="assets/videos/luma-ilimitado.mp4"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                  ></video>
-                </div>
-                <div class="story-media-card__label">
-                  <strong>LUMA</strong>
-                  <span>ilimitado</span>
-                </div>
-              </article>
-
-              <article class="story-media-card story-media-card--small">
-                <div class="story-media-card__frame">
-                  <video
-                    class="story-media-card__video"
-                    data-lazy-src="assets/videos/elevenlabs-ilimitado.mp4"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                  ></video>
-                </div>
-                <div class="story-media-card__label">
-                  <strong>ELEVENLABS</strong>
-                  <span>ilimitado</span>
-                </div>
-              </article>
-            </div>
+          <div class="boss-center" data-reveal>
+            <p>
+              Se voc&ecirc; est&aacute; cansado disso, presta aten&ccedil;&atilde;o nos pr&oacute;ximos segundos.
+              O que vem agora foi feito exatamente para resolver esse problema.
+            </p>
+            <a class="boss-button boss-button--ghost" href="#oferta">Quero acesso agora</a>
           </div>
         </div>
       </section>
 
-      <section class="video-section" id="acesso" aria-label="O que voc&ecirc; vai receber com a Boss">
-        <div class="video-section__sticky">
-          <video
-            class="video-section__media"
-            data-lazy-src="assets/videos/paginasadasd.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="none"
-          ></video>
-
-            <div class="video-section__cards">
-              <div class="video-section__heading">
-                <p>Principais ferramentas inclu&iacute;das no acesso</p>
-              </div>
-
-            <div class="tools-marquee" aria-label="Ferramentas disponiveis">
-              <div class="tools-marquee__track">
-                <span class="tool-logo"><img src="assets/logos/openai.png" alt="OpenAI" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/envato.png" alt="Envato" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/gemini.png" alt="Gemini" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/hailuo.png" alt="Hailuo AI" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/midjourney.png" alt="Midjourney" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/capcut.png" alt="CapCut" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/canva.png" alt="Canva" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/kling.png" alt="Kling" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/leonardo.png" alt="Leonardo AI" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/suno.png" alt="Suno" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/openai.png" alt="OpenAI" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/envato.png" alt="Envato" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/gemini.png" alt="Gemini" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/hailuo.png" alt="Hailuo AI" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/midjourney.png" alt="Midjourney" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/capcut.png" alt="CapCut" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/canva.png" alt="Canva" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/kling.png" alt="Kling" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/leonardo.png" alt="Leonardo AI" loading="lazy" decoding="async" /></span>
-                <span class="tool-logo"><img src="assets/logos/suno.png" alt="Suno" loading="lazy" decoding="async" /></span>
-              </div>
+      <section class="boss-section boss-tour" id="solucao" aria-label="Apresenta&ccedil;&atilde;o da solu&ccedil;&atilde;o">
+        <div class="boss-shell boss-split">
+          <div class="boss-copy" data-reveal>
+            <p class="boss-pill"><span></span>Ecossistema Boss</p>
+            <p class="boss-pill boss-pill--sub"><span></span>Tour do painel</p>
+            <h2>Veja por dentro a experi&ecirc;ncia de uso da plataforma</h2>
+            <p>
+              Mostre aqui o painel por dentro, os acessos, a navega&ccedil;&atilde;o
+              e como as ferramentas ficam organizadas na pr&aacute;tica.
+            </p>
+            <div class="boss-video-card boss-video-card--small" data-reveal>
+              <button class="boss-play" type="button" aria-label="Espa&ccedil;o para v&iacute;deo"></button>
+              <strong>Espa&ccedil;o para v&iacute;deo</strong>
+              <span>Tour do painel</span>
             </div>
+          </div>
 
-            <article class="video-card video-card--left">
-              <span class="video-card__step">01</span>
+          <div class="boss-orbit" data-reveal>
+            <img src="assets/img/mascot-command-center.jpeg" alt="Mascote da Boss no centro de um ecossistema de ferramentas de IA" loading="lazy" decoding="async" />
+            <span class="boss-chip boss-chip--a"><strong>HAILUO</strong><small>ilimitado</small></span>
+            <span class="boss-chip boss-chip--b"><strong>KLING</strong><small>ilimitado</small></span>
+            <span class="boss-chip boss-chip--c"><strong>VEO</strong><small>em destaque</small></span>
+            <span class="boss-chip boss-chip--d"><strong>LUMA</strong><small>ilimitado</small></span>
+            <span class="boss-chip boss-chip--e"><strong>ELEVENLABS</strong><small>ilimitado</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="boss-logo-strip" aria-label="Ferramentas disponiveis">
+        <div class="boss-marquee">
+          <div class="boss-marquee__track" aria-hidden="true">
+            <img src="assets/logos/openai.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/envato.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/gemini.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/hailuo.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/midjourney.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/capcut.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/canva.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/kling.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/leonardo.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/suno.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/openai.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/envato.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/gemini.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/hailuo.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/midjourney.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/capcut.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/canva.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/kling.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/leonardo.png" alt="" loading="lazy" decoding="async" />
+            <img src="assets/logos/suno.png" alt="" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </section>
+
+      <section class="boss-section boss-benefits" id="acesso" aria-label="O que voc&ecirc; vai receber com a Boss">
+        <div class="boss-shell">
+          <div class="boss-heading" data-reveal>
+            <p class="boss-pill"><span></span>Principais ferramentas inclu&iacute;das no acesso</p>
+          </div>
+          <div class="boss-grid boss-grid--four">
+            <article class="boss-card boss-card--number" data-reveal>
+              <span>01</span>
               <h3>+50 ferramentas premium em um &uacute;nico painel</h3>
               <p>IA, design, edi&ccedil;&atilde;o, &aacute;udio, v&iacute;deo, transcri&ccedil;&atilde;o, espionagem e muito mais liberados para uso real.</p>
             </article>
-
-            <article class="video-card video-card--right">
-              <span class="video-card__step">02</span>
+            <article class="boss-card boss-card--number" data-reveal>
+              <span>02</span>
               <h3>Estabilidade de verdade</h3>
               <p>Logins pr&oacute;prios em servidores autorizados, sem conta clonada, sem gambiarra e sem cair toda semana.</p>
             </article>
-
-            <article class="video-card video-card--left">
-              <span class="video-card__step">03</span>
+            <article class="boss-card boss-card--number" data-reveal>
+              <span>03</span>
               <h3>Suporte humano quase 24h</h3>
               <p>Voc&ecirc; fala com gente de verdade pelo WhatsApp ou pelo chat dentro do hub quando precisar resolver r&aacute;pido.</p>
             </article>
-
-            <article class="video-card video-card--right">
-              <span class="video-card__step">04</span>
+            <article class="boss-card boss-card--number" data-reveal>
+              <span>04</span>
               <h3>Novas ferramentas e crescimento constante</h3>
               <p>O painel evolui com o mercado para te manter perto do que realmente importa para produzir e vender mais.</p>
             </article>
@@ -395,251 +223,110 @@
         </div>
       </section>
 
-      <section class="mobile-section" aria-label="Acesso pelo celular e outros dispositivos">
-        <div class="mobile-shell">
-          <div class="mobile-copy reveal-heading">
-            <p class="tools-eyebrow">Acesso total</p>
+      <section class="boss-section boss-mobile" aria-label="Acesso pelo celular e outros dispositivos">
+        <div class="boss-shell boss-split">
+          <div class="boss-copy" data-reveal>
+            <p class="boss-pill"><span></span>Acesso total</p>
             <h2>Seu painel tamb&eacute;m funciona no celular. E esse &eacute; um dos maiores diferenciais da Boss.</h2>
             <p>
               Use no iPhone, Android, tablet ou computador. Basta ter internet e um navegador
               para acessar suas ferramentas, continuar de onde parou e trabalhar de qualquer lugar.
             </p>
-
-            <ul class="mobile-points" aria-label="Beneficios do acesso mobile">
+            <ul class="boss-checklist">
               <li>Acesso no iOS, Android, tablet e PC</li>
               <li>Sem instala&ccedil;&atilde;o e sem configura&ccedil;&atilde;o complicada</li>
               <li>Ideal para quem cria, vende e atende em movimento</li>
             </ul>
           </div>
-
-            <figure class="mobile-visual reveal-card">
-              <img
-                src="assets/images/heromobile.png"
-                alt="Painel da Ferramentas Boss aberto no celular"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+          <figure class="boss-phone" data-reveal>
+            <span class="boss-logo-float boss-logo-float--one"><img src="assets/logos/openai.png" alt="" loading="lazy" decoding="async" /></span>
+            <span class="boss-logo-float boss-logo-float--two"><img src="assets/logos/canva.png" alt="" loading="lazy" decoding="async" /></span>
+            <span class="boss-logo-float boss-logo-float--three"><img src="assets/logos/suno.png" alt="" loading="lazy" decoding="async" /></span>
+            <span class="boss-logo-float boss-logo-float--four"><img src="assets/logos/kling.png" alt="" loading="lazy" decoding="async" /></span>
+            <img src="assets/images/heromobile.png" alt="Painel da Ferramentas Boss aberto no celular" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
 
-        <section class="tools-section" id="ferramentas" aria-label="Lista de ferramentas premium">
-          <div class="tools-shell">
-          <div class="tools-heading reveal-heading">
-            <p class="tools-eyebrow">Biblioteca premium</p>
+      <section class="boss-section boss-tools" id="ferramentas" aria-label="Lista de ferramentas premium">
+        <div class="boss-shell">
+          <div class="boss-heading" data-reveal>
+            <p class="boss-pill"><span></span>Biblioteca premium</p>
             <h2>+50 ferramentas premium liberadas pra voc&ecirc; usar sem limites</h2>
             <p>Tudo em um &uacute;nico painel, com atualiza&ccedil;&otilde;es mensais de novas ferramentas.</p>
           </div>
 
-          <div class="tools-grid">
-            <article class="tool-column reveal-card">
-              <h3>Design e edi&ccedil;&atilde;o</h3>
-              <ul>
-                <li>Canva Pro - design e edi&ccedil;&atilde;o</li>
-                <li>CapCut Pro - edi&ccedil;&atilde;o de v&iacute;deos</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Imagem e v&iacute;deo com IA</h3>
-              <ul>
-                <li>Flow VEO3</li>
-                <li>Freepik + Magnific</li>
-                <li>Higgsfield</li>
-                <li>Leonardo AI</li>
-                <li>Midjourney</li>
-                <li>Hailou AI</li>
-                <li>Ideogram</li>
-                <li>Luma Labs</li>
-                <li>Pollo AI</li>
-                <li>Influencer IA</li>
-                <li>Super Grok</li>
-                <li>ChatGPT</li>
-                <li>Gemini</li>
-                <li>Genspark</li>
-                <li>Nano Banana</li>
-                <li>Nano Banana 2</li>
-                <li>Nano Banana Pro</li>
-                <li>Seedream 5.0 Lite</li>
-                <li>Seedream 4.5</li>
-                <li>Flux.2 Pro</li>
-                <li>GPT Image 2.0</li>
-                <li>GPT Image 1.5</li>
-                <li>Kling O1</li>
-                <li>Multi Reference Higgsfield</li>
-                <li>Seedance 1.5 Pro</li>
-                <li>Wan 2.2</li>
-                <li>Super Grok Imagine</li>
-                <li>Kling V3 OMNI</li>
-                <li>Kling 2.5</li>
-                <li>Kling 3.0</li>
-                <li>Pollo 2.5</li>
-                <li>Whisk</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Narra&ccedil;&atilde;o e &aacute;udio</h3>
-              <ul>
-                <li>Cartesia</li>
-                <li>ElevenLabs</li>
-                <li>MiniMax Audio</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>M&uacute;sica com IA</h3>
-              <ul>
-                <li>Mureka</li>
-                <li>Suno AI</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Pesquisa, IA e an&aacute;lises</h3>
-              <ul>
-                <li>ChatGPT</li>
-                <li>Gemini</li>
-                <li>NotebookLM</li>
-                <li>SkynetChat</li>
-                <li>Genspark</li>
-                <li>Grok</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Cria&ccedil;&atilde;o de conte&uacute;do</h3>
-              <ul>
-                <li>Gamma App - e-books, apresenta&ccedil;&otilde;es e projetos</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Transcri&ccedil;&atilde;o</h3>
-              <ul>
-                <li>TurboScribe - transcri&ccedil;&atilde;o de &aacute;udio</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Cortes autom&aacute;ticos de v&iacute;deo</h3>
-              <ul>
-                <li>Nexus Clip</li>
-                <li>Submagic</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>Movimentos e anima&ccedil;&otilde;es</h3>
-              <ul>
-                <li>Motion Control - repeti&ccedil;&atilde;o de movimentos</li>
-              </ul>
-            </article>
-
-            <article class="tool-column reveal-card">
-              <h3>TikTok Shop e intelig&ecirc;ncia de mercado</h3>
-              <ul>
-                <li>Kalodata</li>
-                <li>Vyral</li>
-                <li>TikShop IA</li>
-                <li>Radar TikTok Shop</li>
-                <li>Trendly AI</li>
-                <li>Baby UGC</li>
-              </ul>
-            </article>
-
-            <article class="tool-column">
-              <h3>Biblioteca premium de assets</h3>
-              <ul>
-                <li>Envato Elements - v&iacute;deos, imagens, &aacute;udios, templates, fontes e muito mais</li>
-              </ul>
-            </article>
+          <div class="boss-tool-grid">
+            <article class="boss-tool" data-reveal><h3>Design e edi&ccedil;&atilde;o</h3><ul><li>Canva Pro - design e edi&ccedil;&atilde;o</li><li>CapCut Pro - edi&ccedil;&atilde;o de v&iacute;deos</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Imagem e v&iacute;deo com IA</h3><ul><li>Flow VEO3</li><li>Freepik + Magnific</li><li>Higgsfield</li><li>Leonardo AI</li><li>Midjourney</li><li>Hailou AI</li><li>Ideogram</li><li>Luma Labs</li><li>Pollo AI</li><li>Influencer IA</li><li>Super Grok</li><li>ChatGPT</li><li>Gemini</li><li>Genspark</li><li>Nano Banana</li><li>Nano Banana 2</li><li>Nano Banana Pro</li><li>Seedream 5.0 Lite</li><li>Seedream 4.5</li><li>Flux.2 Pro</li><li>GPT Image 2.0</li><li>GPT Image 1.5</li><li>Kling O1</li><li>Multi Reference Higgsfield</li><li>Seedance 1.5 Pro</li><li>Wan 2.2</li><li>Super Grok Imagine</li><li>Kling V3 OMNI</li><li>Kling 2.5</li><li>Kling 3.0</li><li>Pollo 2.5</li><li>Whisk</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Narra&ccedil;&atilde;o e &aacute;udio</h3><ul><li>Cartesia</li><li>ElevenLabs</li><li>MiniMax Audio</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>M&uacute;sica com IA</h3><ul><li>Mureka</li><li>Suno AI</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Pesquisa, IA e an&aacute;lises</h3><ul><li>ChatGPT</li><li>Gemini</li><li>NotebookLM</li><li>SkynetChat</li><li>Genspark</li><li>Grok</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Cria&ccedil;&atilde;o de conte&uacute;do</h3><ul><li>Gamma App - e-books, apresenta&ccedil;&otilde;es e projetos</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Transcri&ccedil;&atilde;o</h3><ul><li>TurboScribe - transcri&ccedil;&atilde;o de &aacute;udio</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Cortes autom&aacute;ticos de v&iacute;deo</h3><ul><li>Nexus Clip</li><li>Submagic</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Movimentos e anima&ccedil;&otilde;es</h3><ul><li>Motion Control - repeti&ccedil;&atilde;o de movimentos</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>TikTok Shop e intelig&ecirc;ncia de mercado</h3><ul><li>Kalodata</li><li>Vyral</li><li>TikShop IA</li><li>Radar TikTok Shop</li><li>Trendly AI</li><li>Baby UGC</li></ul></article>
+            <article class="boss-tool" data-reveal><h3>Biblioteca premium de assets</h3><ul><li>Envato Elements - v&iacute;deos, imagens, &aacute;udios, templates, fontes e muito mais</li></ul></article>
           </div>
-
-            <a class="tools-cta reveal-card" href="#oferta">Quero acesso a todas as ferramentas</a>
-          </div>
-        </section>
-
-        <section class="economy-section" aria-label="Comparativo de economia">
-          <div class="economy-shell">
-            <div class="economy-copy reveal-heading">
-              <p class="tools-eyebrow">Economia real</p>
-              <h2>Faz as contas: quanto voc&ecirc; gastaria assinando tudo separadamente?</h2>
-              <p>
-                Considerando planos pagos, cr&eacute;ditos de uso profissional e ferramentas que muita gente
-                assina em conjunto para operar de verdade, essa conta passa dos vinte mil por m&ecirc;s.
-              </p>
-            </div>
-
-            <div class="economy-table reveal-card">
-              <div><span>ChatGPT Plus</span><strong>~R$120</strong></div>
-              <div><span>Veo 3 / Flow</span><strong>~R$1.000</strong></div>
-              <div><span>Runway Unlimited</span><strong>~R$550</strong></div>
-              <div><span>Midjourney Pro</span><strong>~R$330</strong></div>
-              <div><span>Kling 2.5 / 3.0 com cr&eacute;ditos</span><strong>~R$420</strong></div>
-              <div><span>Higgsfield + Seedance + Luma + Pollo</span><strong>~R$1.100</strong></div>
-              <div><span>Canva Pro + CapCut Pro</span><strong>~R$95</strong></div>
-              <div><span>ElevenLabs Scale</span><strong>~R$1.800</strong></div>
-              <div><span>Suno Pro / Premier</span><strong>~R$165</strong></div>
-              <div><span>Kalodata Advanced</span><strong>~R$2.500</strong></div>
-              <div><span>Envato Elements</span><strong>~R$180</strong></div>
-              <div><span>Gamma + TurboScribe + Submagic</span><strong>~R$320</strong></div>
-              <div><span>Gemini + Grok + NotebookLM</span><strong>~R$750</strong></div>
-              <div><span>Freepik + Magnific + Leonardo</span><strong>~R$900</strong></div>
-              <div><span>Radar + Vyral + Trendly + TikShop IA</span><strong>~R$2.400</strong></div>
-              <div><span>Outras ferramentas, cr&eacute;ditos e upgrades</span><strong>~R$7.500</strong></div>
-              <div class="economy-total"><span>Total estimado</span><strong>+R$20.030/m&ecirc;s</strong></div>
-            </div>
-            <p class="economy-note reveal-heading">
-              Estimativa ilustrativa com base em planos pagos e uso profissional. Os valores podem variar por
-              ferramenta, c&acirc;mbio, regi&atilde;o e volume de cr&eacute;ditos.
-            </p>
-            <a class="section-jump-cta reveal-card" href="#oferta">Ver planos e garantir acesso</a>
-          </div>
-        </section>
-
-      <section class="principles-section" aria-label="Diferenciais da Boss">
-        <div class="principles-inner">
-          <div class="principles-heading">
-            <p class="principles-eyebrow">Por que a Boss &eacute; diferente</p>
-            <h2>N&atilde;o &eacute; rateio. N&atilde;o &eacute; gambiarra. &Eacute; a Boss.</h2>
-          </div>
-
-          <article class="principle-item">
-            <span class="principle-badge" aria-hidden="true">01</span>
-            <h3>Logins pr&oacute;prios</h3>
-            <p>
-              Nada de conta clonada. Nossa infraestrutura garante estabilidade real
-              para voc&ecirc; abrir e usar.
-            </p>
-          </article>
-
-          <article class="principle-item">
-            <span class="principle-badge" aria-hidden="true">02</span>
-            <h3>Escala autom&aacute;tica</h3>
-            <p>
-              O sistema monitora a demanda e escala os servidores sozinho para
-              evitar fila, lentid&atilde;o e limite artificial.
-            </p>
-          </article>
-
-          <article class="principle-item">
-            <span class="principle-badge" aria-hidden="true">03</span>
-            <h3>Suporte humano</h3>
-            <p>
-              Atendimento quase 24 horas por dia com quem realmente entende do painel
-              e resolve r&aacute;pido.
-            </p>
-          </article>
+          <div class="boss-center" data-reveal><a class="boss-button" href="#oferta">Quero acesso a todas as ferramentas</a></div>
         </div>
       </section>
 
-        <section class="audience-section" aria-label="Para quem &eacute; e como funciona">
-          <div class="audience-shell">
-          <article class="audience-card reveal-card">
-            <p class="tools-eyebrow">Para quem &eacute;</p>
+      <section class="boss-section boss-economy" aria-label="Comparativo de economia">
+        <div class="boss-shell boss-split boss-split--top">
+          <div class="boss-copy" data-reveal>
+            <p class="boss-pill"><span></span>Economia real</p>
+            <h2>Faz as contas: quanto voc&ecirc; gastaria assinando tudo separadamente?</h2>
+            <p>
+              Considerando planos pagos, cr&eacute;ditos de uso profissional e ferramentas que muita gente
+              assina em conjunto para operar de verdade, essa conta passa dos vinte mil por m&ecirc;s.
+            </p>
+            <p class="boss-note">Estimativa ilustrativa com base em planos pagos e uso profissional. Os valores podem variar por ferramenta, c&acirc;mbio, regi&atilde;o e volume de cr&eacute;ditos.</p>
+          </div>
+          <div class="boss-price-table" data-reveal>
+            <div><span>ChatGPT Plus</span><strong>~R$120</strong></div>
+            <div><span>Veo 3 / Flow</span><strong>~R$1.000</strong></div>
+            <div><span>Runway Unlimited</span><strong>~R$550</strong></div>
+            <div><span>Midjourney Pro</span><strong>~R$330</strong></div>
+            <div><span>Kling 2.5 / 3.0 com cr&eacute;ditos</span><strong>~R$420</strong></div>
+            <div><span>Higgsfield + Seedance + Luma + Pollo</span><strong>~R$1.100</strong></div>
+            <div><span>Canva Pro + CapCut Pro</span><strong>~R$95</strong></div>
+            <div><span>ElevenLabs Scale</span><strong>~R$1.800</strong></div>
+            <div><span>Suno Pro / Premier</span><strong>~R$165</strong></div>
+            <div><span>Kalodata Advanced</span><strong>~R$2.500</strong></div>
+            <div><span>Envato Elements</span><strong>~R$180</strong></div>
+            <div><span>Gamma + TurboScribe + Submagic</span><strong>~R$320</strong></div>
+            <div><span>Gemini + Grok + NotebookLM</span><strong>~R$750</strong></div>
+            <div><span>Freepik + Magnific + Leonardo</span><strong>~R$900</strong></div>
+            <div><span>Radar + Vyral + Trendly + TikShop IA</span><strong>~R$2.400</strong></div>
+            <div><span>Outras ferramentas, cr&eacute;ditos e upgrades</span><strong>~R$7.500</strong></div>
+            <div class="boss-price-table__total"><span>Total estimado</span><strong>+R$20.030/m&ecirc;s</strong></div>
+            <a class="boss-button boss-button--wide" href="#oferta">Ver planos e garantir acesso</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="boss-section boss-principles" aria-label="Diferenciais da Boss">
+        <div class="boss-shell">
+          <div class="boss-heading" data-reveal>
+            <p class="boss-pill"><span></span>Por que a Boss &eacute; diferente</p>
+            <h2>N&atilde;o &eacute; rateio. N&atilde;o &eacute; gambiarra. &Eacute; a Boss.</h2>
+          </div>
+          <div class="boss-grid boss-grid--three">
+            <article class="boss-card boss-card--number" data-reveal><span>01</span><h3>Logins pr&oacute;prios</h3><p>Nada de conta clonada. Nossa infraestrutura garante estabilidade real para voc&ecirc; abrir e usar.</p></article>
+            <article class="boss-card boss-card--number" data-reveal><span>02</span><h3>Escala autom&aacute;tica</h3><p>O sistema monitora a demanda e escala os servidores sozinho para evitar fila, lentid&atilde;o e limite artificial.</p></article>
+            <article class="boss-card boss-card--number" data-reveal><span>03</span><h3>Suporte humano</h3><p>Atendimento quase 24 horas por dia com quem realmente entende do painel e resolve r&aacute;pido.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="boss-section boss-audience" aria-label="Para quem &eacute; e como funciona">
+        <div class="boss-shell boss-split boss-split--top">
+          <article class="boss-card" data-reveal>
+            <p class="boss-pill"><span></span>Para quem &eacute;</p>
             <h2>A Boss foi feita pra voc&ecirc; que:</h2>
-            <ul class="offer-list" aria-label="Perfil do cliente ideal">
+            <ul class="boss-checklist">
               <li>Cria conte&uacute;do para TikTok, Reels ou YouTube e precisa de agilidade</li>
               <li>Vende no TikTok Shop e quer espionar concorrentes com Kalodata, Vyral e cia</li>
               <li>Edita v&iacute;deos e precisa de CapCut Pro, Submagic e Nexus Clip funcionando</li>
@@ -648,153 +335,95 @@
               <li>&Eacute; ag&ecirc;ncia, freelancer ou infoprodutor e precisa entregar r&aacute;pido</li>
             </ul>
           </article>
-
-          <article class="audience-card reveal-card">
-            <p class="tools-eyebrow">Como funciona</p>
+          <article class="boss-card" data-reveal>
+            <p class="boss-pill"><span></span>Como funciona</p>
             <h2>Como come&ccedil;ar a usar em menos de 5 minutos:</h2>
-            <ol class="steps-list" aria-label="Passos para come&ccedil;ar">
+            <ol class="boss-steps">
               <li><strong>1.</strong> Escolha seu plano mensal ou anual.</li>
               <li><strong>2.</strong> Fa&ccedil;a o pagamento com cart&atilde;o, Pix ou boleto.</li>
               <li><strong>3.</strong> Receba o acesso no e-mail e entre no painel em poucos minutos.</li>
             </ol>
+            <a class="boss-button boss-button--ghost" href="#oferta">Quero ir para a compra</a>
           </article>
-        </div>
-        <div class="section-cta-row">
-          <a class="section-jump-cta reveal-card" href="#oferta">Quero ir para a compra</a>
         </div>
       </section>
 
-      <section class="offer-section" id="oferta" aria-label="Planos e pre&ccedil;os da Ferramentas Boss">
-        <div class="offer-inner">
-          <div class="pricing-grid">
-            <aside class="offer-card reveal-card" aria-label="Plano mensal">
-              <span class="offer-card__tag">Plano mensal</span>
+      <section class="boss-section boss-offer" id="oferta" aria-label="Planos e pre&ccedil;os da Ferramentas Boss">
+        <div class="boss-shell">
+          <div class="boss-pricing">
+            <aside class="boss-plan boss-plan--featured" data-reveal>
+              <span class="boss-plan__tag">Plano anual mais escolhido</span>
+              <h3>12x de R$70,93</h3>
+              <p>De R$1.044/ano</p>
+              <p>ou R$697 &agrave; vista</p>
+              <ul class="boss-checklist">
+                <li>Tudo do plano mensal</li>
+                <li>Pre&ccedil;o travado pelo ano inteiro</li>
+                <li>Economia de R$347 no pagamento &agrave; vista</li>
+                <li>Prioridade no suporte</li>
+                <li>Acesso antecipado a novas ferramentas</li>
+              </ul>
+              <a class="boss-button boss-button--wide" href="#top">Quero o plano anual</a>
+            </aside>
+            <aside class="boss-plan" data-reveal>
+              <span class="boss-plan__tag">Plano mensal</span>
               <h3>R$87/m&ecirc;s</h3>
-              <p class="offer-old-price">De R$137/m&ecirc;s</p>
-
-              <ul class="offer-list" aria-label="Itens do plano mensal">
+              <p>De R$137/m&ecirc;s</p>
+              <ul class="boss-checklist">
                 <li>Acesso a todas as +50 ferramentas</li>
                 <li>Suporte humano quase 24h</li>
                 <li>Novas ferramentas todo m&ecirc;s</li>
                 <li>Comunidade exclusiva</li>
                 <li>Cancele quando quiser</li>
               </ul>
-
-              <a class="offer-cta" href="#top">Assinar plano mensal</a>
-            </aside>
-
-              <aside class="offer-card offer-card--featured reveal-card" aria-label="Plano anual">
-                <span class="offer-card__tag">Plano anual mais escolhido</span>
-                <h3>12x de R$70,93</h3>
-                <p class="offer-old-price">De R$1.044/ano</p>
-                <p class="offer-cash-price">ou R$697 &agrave; vista</p>
-
-                <ul class="offer-list" aria-label="Itens do plano anual">
-                  <li>Tudo do plano mensal</li>
-                <li>Pre&ccedil;o travado pelo ano inteiro</li>
-                <li>Economia de R$347 no pagamento &agrave; vista</li>
-                <li>Prioridade no suporte</li>
-                <li>Acesso antecipado a novas ferramentas</li>
-              </ul>
-
-              <a class="offer-cta" href="#top">Quero o plano anual</a>
+              <a class="boss-button boss-button--wide" href="#top">Assinar plano mensal</a>
             </aside>
           </div>
-
-          <p class="offer-security">
-            Compra 100% segura &middot; Cart&atilde;o, Pix ou boleto &middot; Libera&ccedil;&atilde;o autom&aacute;tica
-          </p>
+          <p class="boss-security" data-reveal>Compra 100% segura &middot; Cart&atilde;o, Pix ou boleto &middot; Libera&ccedil;&atilde;o autom&aacute;tica</p>
         </div>
       </section>
 
-      <section class="faq-section" id="faq" aria-label="Perguntas frequentes">
-        <div class="faq-inner">
-          <div class="faq-heading reveal-heading">
-            <h2>Perguntas frequentes</h2>
+      <section class="boss-section boss-faq" id="faq" aria-label="Perguntas frequentes">
+        <div class="boss-shell">
+          <div class="boss-heading" data-reveal><h2>Perguntas frequentes</h2></div>
+          <div class="boss-faq-list">
+            <details data-reveal><summary>Como funciona o acesso &agrave;s ferramentas?</summary><p>Assim que seu pagamento &eacute; confirmado, o acesso &eacute; liberado de forma 100% autom&aacute;tica e enviado direto pro seu e-mail. Em poucos minutos voc&ecirc; j&aacute; est&aacute; dentro do painel usando todas as ferramentas.</p></details>
+            <details data-reveal><summary>Quais ferramentas est&atilde;o dispon&iacute;veis no painel?</summary><p>S&atilde;o mais de 50 ferramentas divididas em categorias como IA de texto, imagem, v&iacute;deo, &aacute;udio, m&uacute;sica, espionagem para TikTok Shop, design, edi&ccedil;&atilde;o, transcri&ccedil;&atilde;o e muito mais.</p></details>
+            <details data-reveal><summary>Funciona no celular Android e iPhone?</summary><p>Funciona em qualquer dispositivo: computador, notebook, tablet, celular Android e iPhone. Basta ter internet e um navegador.</p></details>
+            <details data-reveal><summary>Posso acessar as ferramentas em mais de um dispositivo?</summary><p>Pode sim, desde que n&atilde;o use dois dispositivos ao mesmo tempo. Compartilhar a conta ou revender acesso resulta em encerramento permanente.</p></details>
+            <details data-reveal><summary>As ferramentas costumam cair ou ter limite de uso?</summary><p>N&atilde;o. A Boss usa logins pr&oacute;prios em servidores autorizados e um sistema autom&aacute;tico que escala a demanda para manter tudo fluido.</p></details>
+            <details data-reveal><summary>Qual &eacute; o diferencial da Ferramentas Boss?</summary><p>Nosso diferencial est&aacute; em dois pilares: suporte humano quase 24h e uma experi&ecirc;ncia de uso est&aacute;vel, sem gambiarra e sem sensa&ccedil;&atilde;o de rateio.</p></details>
           </div>
+          <div class="boss-center" data-reveal><a class="boss-button boss-button--ghost" href="#oferta">Escolher meu plano agora</a></div>
+        </div>
+      </section>
 
-          <div class="faq-list">
-            <details class="faq-item reveal-card">
-              <summary>Como funciona o acesso &agrave;s ferramentas?</summary>
-              <p>
-                Assim que seu pagamento &eacute; confirmado, o acesso &eacute; liberado de forma
-                100% autom&aacute;tica e enviado direto pro seu e-mail. Em poucos minutos
-                voc&ecirc; j&aacute; est&aacute; dentro do painel usando todas as ferramentas.
-              </p>
-            </details>
-
-            <details class="faq-item reveal-card">
-              <summary>Quais ferramentas est&atilde;o dispon&iacute;veis no painel?</summary>
-              <p>
-                S&atilde;o mais de 50 ferramentas divididas em categorias como IA de texto,
-                imagem, v&iacute;deo, &aacute;udio, m&uacute;sica, espionagem para TikTok Shop, design,
-                edi&ccedil;&atilde;o, transcri&ccedil;&atilde;o e muito mais.
-              </p>
-            </details>
-
-            <details class="faq-item reveal-card">
-              <summary>Funciona no celular Android e iPhone?</summary>
-              <p>
-                Funciona em qualquer dispositivo: computador, notebook, tablet,
-                celular Android e iPhone. Basta ter internet e um navegador.
-              </p>
-            </details>
-
-            <details class="faq-item reveal-card">
-              <summary>Posso acessar as ferramentas em mais de um dispositivo?</summary>
-              <p>
-                Pode sim, desde que n&atilde;o use dois dispositivos ao mesmo tempo.
-                Compartilhar a conta ou revender acesso resulta em encerramento permanente.
-              </p>
-            </details>
-
-            <details class="faq-item reveal-card">
-              <summary>As ferramentas costumam cair ou ter limite de uso?</summary>
-              <p>
-                N&atilde;o. A Boss usa logins pr&oacute;prios em servidores autorizados e um sistema
-                autom&aacute;tico que escala a demanda para manter tudo fluido.
-              </p>
-            </details>
-
-            <details class="faq-item reveal-card">
-              <summary>Qual &eacute; o diferencial da Ferramentas Boss?</summary>
-              <p>
-                Nosso diferencial est&aacute; em dois pilares: suporte humano quase 24h e
-                uma experi&ecirc;ncia de uso est&aacute;vel, sem gambiarra e sem sensa&ccedil;&atilde;o de rateio.
-              </p>
-            </details>
-          </div>
-          <div class="section-cta-row">
-            <a class="section-jump-cta reveal-card" href="#oferta">Escolher meu plano agora</a>
+      <section class="boss-section boss-final" aria-label="Chamada final">
+        <div class="boss-shell">
+          <div class="boss-final__card" data-reveal>
+            <p class="boss-pill"><span></span>Chega de gastar por ferramenta</p>
+            <h2>Entre pra Boss e tenha tudo em um painel s&oacute;, por uma fra&ccedil;&atilde;o do pre&ccedil;o.</h2>
+            <p>
+              Mais de 50 ferramentas premium, estabilidade real, suporte humano quase 24h,
+              acesso em qualquer dispositivo e planos a partir de R$87/m&ecirc;s.
+            </p>
+            <a class="boss-button" href="#oferta">Quero entrar pra Boss agora</a>
+            <span>Compra segura &middot; Acesso liberado na hora &middot; Suporte humano quase 24h</span>
           </div>
         </div>
       </section>
 
-      <section class="final-cta-section" aria-label="Chamada final">
-        <div class="final-cta-inner reveal-card">
-          <p class="tools-eyebrow">Chega de gastar por ferramenta</p>
-          <h2>Entre pra Boss e tenha tudo em um painel s&oacute;, por uma fra&ccedil;&atilde;o do pre&ccedil;o.</h2>
-          <p>
-            Mais de 50 ferramentas premium, estabilidade real, suporte humano quase 24h,
-            acesso em qualquer dispositivo e planos a partir de R$87/m&ecirc;s.
-          </p>
-          <a class="offer-cta final-cta-button" href="#oferta">Quero entrar pra Boss agora</a>
-          <span class="offer-security">Compra segura &middot; Acesso liberado na hora &middot; Suporte humano quase 24h</span>
-        </div>
-      </section>
-
-      <footer class="site-footer" aria-label="Rodape da Ferramentas Boss">
-        <div class="site-footer__inner reveal-card">
-          <div class="site-footer__brand">
-            <span class="site-footer__logo">FERRAMENTAS BOSS</span>
+      <footer class="boss-footer" aria-label="Rodape da Ferramentas Boss">
+        <div class="boss-footer__grid">
+          <div>
+            <strong>FERRAMENTAS BOSS</strong>
             <p>
               Seu painel com +50 ferramentas premium para IA, design, v&iacute;deo,
               &aacute;udio, pesquisa, assets e intelig&ecirc;ncia de mercado em um s&oacute; lugar.
             </p>
-            <a class="site-footer__cta" href="#oferta">Quero acessar agora</a>
+            <a class="boss-button boss-button--ghost" href="#oferta">Quero acessar agora</a>
           </div>
-
-          <nav class="site-footer__nav" aria-label="Links do rodape">
+          <nav aria-label="Links do rodape">
             <h3>Navega&ccedil;&atilde;o</h3>
             <a href="#inicio">In&iacute;cio</a>
             <a href="#vsl">VSL</a>
@@ -802,24 +431,20 @@
             <a href="#oferta">Planos</a>
             <a href="#faq">FAQ</a>
           </nav>
-
-          <div class="site-footer__info">
+          <div>
             <h3>Acesso</h3>
             <p>Libera&ccedil;&atilde;o autom&aacute;tica ap&oacute;s pagamento.</p>
             <p>Funciona no celular, tablet e computador.</p>
             <p>Suporte humano quase 24h.</p>
           </div>
         </div>
-
-        <div class="site-footer__bottom">
+        <div class="boss-footer__bottom">
           <span>&copy; 2026 Ferramentas Boss. Todos os direitos reservados.</span>
           <a href="#oferta">Ir para compra</a>
         </div>
       </footer>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>
